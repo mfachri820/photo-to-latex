@@ -21,12 +21,14 @@ Google Docs sidebar (addon/)                          Your PC (backend/)
 ## Accuracy
 
 Printed formulas come out clean. Handwriting is good but not perfect, so always check the preview and
-edit the LaTeX box if needed. On the two samples in [test_images/](test_images):
+edit the LaTeX box if needed. On the two phone-style photos in [test_images/](test_images):
 
-| Sample | Model output | Issue |
+| Sample | Pretrained TexTeller | After [fine-tuning](#fine-tuning-on-mathwriting) (small demo run) |
 |---|---|---|
-| `testimage.png` | `x= \frac{-8 \pm \sqrt{8^{2}-4ac}}{2a}` | handwritten `b` read as `8` |
-| `image.png` | `A= \sqrt{A_{1}+A_{2}+2A_{1}A_{2}} \cos \phi` | lost the squares, `\cos \phi` ended up outside the root |
+| `testimage.png` | `x= \frac{-8 \pm \sqrt{8^{2}-4ac}}{2a}` (handwritten `b` read as `8`) | `x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}` (correct) |
+| `image.png` | `A= \sqrt{A_{1}+A_{2}+2A_{1}A_{2}} \cos \phi` (`\cos \phi` ended up outside the root; only the first line was read) | all three lines read, with `\cos \phi` inside the root |
+
+Two samples are an anecdote, not a benchmark. For measured numbers see the fine-tuning results below.
 
 Tips: crop tightly around one formula, use even light and dark ink, and avoid shadows.
 
@@ -77,6 +79,74 @@ Anyone with the URL **and** the key can use your model while it runs, so keep bo
 4. Fix any mistakes in the LaTeX box; the preview updates as you type.
 5. Pick **Inline** (at the cursor) or **Display** (centered line) and press **Insert equation**.
 
+## Fine-tuning on MathWriting
+
+[MathWriting](https://github.com/google-research/google-research/tree/master/mathwriting) is the largest
+dataset of handwritten math: 230k human-written and 400k synthetic expressions, each stored as pen strokes
+(InkML) with a normalized LaTeX label. The scripts in [training/](training) fine-tune TexTeller on it so it
+reads handwriting better.
+
+**How it works**
+- Pen strokes are drawn into images on the fly (nothing is pre-rendered), with light augmentation: tilt,
+  shear, pen width, paper and ink brightness, blur and noise. TexTeller's own preprocessing then runs on top.
+- The model is trained on the dataset's `normalizedLabel`, wrapped in `\[ … \]`. TexTeller natively writes
+  that wrapper (the server strips it again), and matching it matters: the loss on a sample was 5.1 with bare
+  labels but 1.2 with the wrapper, so bare labels would first waste training un-teaching the model.
+- `--freeze-encoder` trains only the decoder (faster, less memory). The best checkpoint by validation loss is kept.
+- Scoring uses the same `img2latex` call as the server. *Exact* ignores whitespace; *CER* is the character
+  error rate (lower is better).
+
+**Try it on the 1.6 MB excerpt (CPU is fine, about 15 minutes)**
+
+Run these from the repository root, using the backend's virtual environment from the setup above:
+
+```powershell
+$py = "backend\.venv\Scripts\python"
+& $py training\download_data.py --which excerpt
+& $py training\finetune.py --data training\data\mathwriting-2024-excerpt --out training\runs\excerpt-demo `
+    --epochs 2 --batch-size 4 --grad-accum 2 --lr 5e-5 --freeze-encoder --eval-samples 100 --max-valid 100
+& $py training\evaluate.py --data training\data\mathwriting-2024-excerpt --split test --n 100 --model-dir training\runs\excerpt-demo
+```
+
+**Real run on the full dataset (3.1 GB download, needs a GPU)**
+
+```bash
+python training/download_data.py --which full
+python training/finetune.py --data training/data/mathwriting-2024 --out training/runs/mw1 \
+    --train-splits train synthetic --epochs 1 --batch-size 8 --grad-accum 4 --lr 3e-5
+```
+
+PyTorch on Windows can't use AMD GPUs, and the CPU takes about 10 s per optimizer step here, so run the
+full job on an NVIDIA GPU, for example a free Colab or Kaggle T4. See [training/requirements.txt](training/requirements.txt) for the PyTorch install.
+
+**Use the result in the add-on** by starting the server with the model folder:
+
+```powershell
+$env:MODEL_DIR = "training\runs\excerpt-demo"
+powershell -ExecutionPolicy Bypass -File backend\start.ps1
+```
+
+**Results: small demo run.** 200 training inks (`train` + `synthetic` from the excerpt), 2 epochs, 50 steps,
+encoder frozen, 10 minutes on a CPU. Scored on the excerpt's 100 `test` inks, which training never touched:
+
+| | Exact match | Character error rate |
+|---|---|---|
+| Pretrained TexTeller | 52% | 0.127 |
+| Fine-tuned | **83%** | **0.036** |
+
+Read these with care: it is a tiny run and a small test set (100 inks), so expect noise of several points.
+The test inks are clean digital handwriting from the same dataset as the training data. That says little
+about phone photos of paper, which is why the add-on also cleans up the photo before recognizing it. The
+full-dataset run has not been done yet.
+
+**Data license and credit.** MathWriting is © Google LLC, released under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): attribution required, non-commercial
+use only, and derivatives (including models trained on it) should be shared under the same terms. The dataset
+is not included in this repository. Cite: Gervais, Fadeeva and Maksai, *MathWriting: A Dataset For
+Handwritten Mathematical Expression Recognition*, [arXiv:2404.10690](https://arxiv.org/abs/2404.10690).
+(The paper's download links have a typo: the real file names are `mathwriting-2024.tgz` and
+`mathwriting-2024-excerpt.tgz`, with a hyphen. `download_data.py` uses the correct ones.)
+
 ## Troubleshooting
 
 - **Settings → Self-test** checks which Google calls work (reading the doc, saving settings, making an
@@ -98,12 +168,18 @@ Anyone with the URL **and** the key can use your model while it runs, so keep bo
 | `addon/Code.gs` | Apps Script: menu, settings, insert/replace equation, self-test |
 | `addon/Sidebar.html` | Sidebar UI: input, crop, LaTeX editor, MathJax preview, PNG rendering |
 | `addon/appsscript.json` | Add-on manifest |
+| `training/download_data.py` | Downloads and unpacks the MathWriting dataset (excerpt or full) |
+| `training/mathwriting.py` | Reads the pen-stroke InkML files and renders them to images with light augmentation |
+| `training/finetune.py` | Fine-tunes TexTeller on MathWriting; evaluates before and after |
+| `training/evaluate.py` | Scores any model (pretrained or fine-tuned) on a MathWriting split |
 | `test_images/` | Sample handwritten formulas |
 
 Server settings via environment variables: `PORT` (default 8000), `NUM_BEAMS` (default 3; higher is
-slightly more accurate but slower), `API_KEY` (overrides `.api_key`; set to empty to disable the key).
+slightly more accurate but slower), `API_KEY` (overrides `.api_key`; set to empty to disable the key),
+`MODEL_DIR` (folder of a fine-tuned model from `training/`; unset uses the pretrained TexTeller).
 
 ## Roadmap
 
+- [ ] Full-dataset fine-tune on a GPU (see [Fine-tuning](#fine-tuning-on-mathwriting)) and compare it against the pretrained model on the `test` split.
 - [ ] Phone capture via QR code. The backend already has `/capture` and `/session/{id}`; the sidebar needs to show a QR code and poll.
 - [ ] Word version (Office Add-in) with native equations.

@@ -70,6 +70,7 @@ class Model:
         self.model = None
         self.tokenizer = None
         self.device = None
+        self.model_dir: str | None = None
         self.error: str | None = None
 
     def load(self) -> None:
@@ -79,9 +80,12 @@ class Model:
 
             torch.set_num_threads(max(1, os.cpu_count() or 1))
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-            print(f"[model] loading TexTeller on {self.device} (first run downloads ~1 GB)...")
+            # MODEL_DIR = a fine-tuned model folder (see training/); unset = pretrained TexTeller
+            model_dir = os.environ.get("MODEL_DIR") or None
+            self.model_dir = model_dir
+            print(f"[model] loading {model_dir or 'TexTeller'} on {self.device} (first run downloads ~1 GB)...")
             t = time.time()
-            self.model = load_model(use_onnx=False)
+            self.model = load_model(model_dir, use_onnx=False)
             self.tokenizer = load_tokenizer()
             print(f"[model] ready in {time.time() - t:.1f}s")
         except Exception as e:  # keep the server up so /health can report the problem
@@ -184,7 +188,8 @@ def _startup() -> None:
 
 @app.get("/health")
 def health():
-    return {"ok": True, "model_loaded": MODEL.ready, "error": MODEL.error, "key_required": bool(API_KEY)}
+    return {"ok": True, "model_loaded": MODEL.ready, "error": MODEL.error, "key_required": bool(API_KEY),
+            "model": MODEL.model_dir or "pretrained TexTeller"}
 
 
 class PredictIn(BaseModel):

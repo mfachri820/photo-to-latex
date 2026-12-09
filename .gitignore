@@ -18,3 +18,11 @@ backend/bin/
 # OS
 Thumbs.db
 .DS_Store
+
+# fine-tuning: dataset (large, CC BY-NC-SA, not ours to redistribute) and trained weights
+training/data/
+# a full dataset extracted at the repo root
+mathwriting-2024*/
+training/runs/
+*.safetensors
+*.tgz

@@ -1,0 +1,6 @@
+# Fine-tuning needs everything in backend/requirements.txt (texteller pulls in transformers),
+# plus a PyTorch build that matches your hardware. For an NVIDIA GPU, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# For CPU only (slow, fine for a smoke test):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+-r ../backend/requirements.txt
