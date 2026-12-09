@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<script>
+  window.MathJax = {
+    svg: { fontCache: 'none' },          // self-contained SVGs so they can be turned into PNGs
+    startup: { typeset: false },
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; font: 13px/1.4 Roboto, Arial, sans-serif; color: #202124; }
+  h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: #5f6368; text-transform: uppercase; letter-spacing: .04em; }
+  section { margin-bottom: 16px; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .row.end { justify-content: flex-end; }
+  button { font: inherit; border: 1px solid #dadce0; background: #fff; color: #1a73e8; border-radius: 4px;
+           padding: 6px 10px; cursor: pointer; font-weight: 500; }
+  button:hover:not(:disabled) { background: #f6f9fe; }
+  button.primary { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+  button.primary:hover:not(:disabled) { background: #1765cc; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.link { border: 0; padding: 2px 4px; background: none; }
+  .grow { flex: 1; }
+  input[type=text], input[type=password], input[type=number], textarea {
+    font: inherit; width: 100%; padding: 6px 8px; border: 1px solid #dadce0; border-radius: 4px; }
+  textarea { font-family: "Roboto Mono", Consolas, monospace; font-size: 12px; min-height: 72px; resize: vertical; }
+  label.f { display: block; margin: 6px 0 2px; color: #5f6368; font-size: 12px; }
+
+  #drop { border: 2px dashed #dadce0; border-radius: 8px; padding: 18px 10px; text-align: center; color: #5f6368;
+          cursor: pointer; transition: border-color .15s, background .15s; }
+  #drop.over { border-color: #1a73e8; background: #e8f0fe; }
+  #drop b { color: #1a73e8; }
+  #drop small { display: block; margin-top: 4px; }
+
+  #editor { position: relative; border-radius: 6px; overflow: hidden; background: #f1f3f4; touch-action: none; }
+  #editor canvas { display: block; width: 100%; cursor: crosshair; }
+  #video { width: 100%; border-radius: 6px; background: #000; display: block; }
+  .hint { color: #5f6368; font-size: 12px; margin: 4px 0; }
+
+  #preview { min-height: 48px; border: 1px solid #e8eaed; border-radius: 6px; padding: 10px; overflow-x: auto;
+             display: flex; align-items: center; justify-content: center; background: #fff; }
+  #preview svg { max-width: 100%; height: auto; }
+  #preview .err { color: #d93025; font-size: 12px; }
+
+  .seg { display: inline-flex; border: 1px solid #dadce0; border-radius: 4px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; color: #5f6368; padding: 5px 10px; }
+  .seg button.on { background: #e8f0fe; color: #1a73e8; }
+
+  #status { min-height: 18px; font-size: 12px; color: #5f6368; margin-top: 6px; }
+  #status.err { color: #d93025; }
+  #status.ok { color: #188038; }
+  .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid #c6dafc; border-top-color: #1a73e8;
+          border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+
+  details { border: 1px solid #e8eaed; border-radius: 6px; padding: 6px 10px; }
+  details summary { cursor: pointer; color: #5f6368; font-weight: 500; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- 1. Photo ---------------------------------------------------------------- -->
+<section id="sec-input">
+  <h2>1 · Photo</h2>
+  <div id="drop" tabindex="0">
+    <b>Upload a photo</b>, drop it here,<br>or press <b>Ctrl+V</b> to paste
+    <small>JPG / PNG of a handwritten or printed formula</small>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+  <div class="row" style="margin-top:8px">
+    <button id="btn-camera">📷 Use webcam</button>
+    <span class="grow"></span>
+    <button class="link" id="btn-load-sel" title="Click an equation in the doc first">✎ Edit selected equation</button>
+  </div>
+</section>
+
+<!-- Webcam (in-sidebar, when the browser allows it) -->
+<section id="sec-camera" hidden>
+  <video id="video" autoplay playsinline muted></video>
+  <div class="row end" style="margin-top:6px">
+    <button id="btn-cam-cancel">Cancel</button>
+    <button class="primary" id="btn-snap">Take photo</button>
+  </div>
+</section>
+
+<!-- Waiting for the popup camera window -->
+<section id="sec-popup" hidden>
+  <p class="hint"><span class="spin"></span>Take the photo in the camera window that just opened…</p>
+  <div class="row end"><button id="btn-popup-cancel">Cancel</button></div>
+</section>
+
+<!-- 2. Crop + recognize ------------------------------------------------------ -->
+<section id="sec-crop" hidden>
+  <h2>2 · Crop to the formula</h2>
+  <div id="editor"><canvas id="canvas"></canvas></div>
+  <p class="hint">Drag a box around just the formula. Tighter crops give better results.</p>
+  <div class="row">
+    <button id="btn-rotate" title="Rotate 90°">⟳ Rotate</button>
+    <button id="btn-reset-crop">Reset crop</button>
+    <span class="grow"></span>
+    <button class="primary" id="btn-recognize">Convert →</button>
+  </div>
+</section>
+
+<!-- 3. LaTeX ----------------------------------------------------------------- -->
+<section id="sec-result" hidden>
+  <h2>3 · Check &amp; insert</h2>
+  <div id="preview"></div>
+  <label class="f" for="latex">LaTeX (edit to fix mistakes; the preview updates live)</label>
+  <textarea id="latex" spellcheck="false"></textarea>
+  <div class="row" style="margin-top:8px">
+    <div class="seg" role="group" aria-label="Placement">
+      <button id="mode-inline" class="on">Inline</button>
+      <button id="mode-display">Display</button>
+    </div>
+    <span class="grow"></span>
+    <button id="btn-copy" title="Copy LaTeX">Copy</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="link" id="btn-insert-text" title="Insert $...$ text instead of an equation image">Insert as text</button>
+    <span class="grow"></span>
+    <button class="primary" id="btn-insert">Insert equation</button>
+  </div>
+</section>
+
+<div id="status"></div>
+
+<!-- Settings ----------------------------------------------------------------- -->
+<section style="margin-top:14px">
+  <details id="settings">
+    <summary>⚙ Settings</summary>
+    <label class="f" for="s-url">Model server URL</label>
+    <input type="text" id="s-url" placeholder="https://xxxx.trycloudflare.com">
+    <label class="f" for="s-key">API key <span style="color:#9aa0a6">(printed by the server)</span></label>
+    <input type="password" id="s-key" autocomplete="off">
+    <div class="row" style="margin-top:6px">
+      <label class="f" for="s-font" style="margin:0">Equation size (pt)</label>
+      <input type="number" id="s-font" min="6" max="40" step="1" style="width:64px">
+    </div>
+    <label class="f"><input type="checkbox" id="s-enhance"> Clean up photo (shadows / lighting) before recognizing</label>
+    <div class="row end" style="margin-top:8px">
+      <button id="btn-selftest" title="Checks which Google calls work">Self-test</button>
+      <button id="btn-test">Test connection</button>
+      <button class="primary" id="btn-save">Save</button>
+    </div>
+  </details>
+</section>
+
+<script>
+/* ======================================================================= utils */
+const $ = (id) => document.getElementById(id);
+const gs = (fn, ...args) => new Promise((resolve, reject) =>
+  google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args));
+
+function status(msg, kind, busy) {
+  const el = $('status');
+  el.className = kind || '';
+  el.innerHTML = (busy ? '<span class="spin"></span>' : '') + escapeHtml(msg || '');
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function show(id, on) { $(id).hidden = !on; }
+function randomId() {
+  const a = new Uint8Array(18); crypto.getRandomValues(a);
+  return btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/* ======================================================================= settings */
+let settings = { backendUrl: 'http://localhost:8000', apiKey: '', fontPt: 11, enhance: true };
+
+function fillSettingsForm() {
+  $('s-url').value = settings.backendUrl; $('s-key').value = settings.apiKey;
+  $('s-font').value = settings.fontPt; $('s-enhance').checked = settings.enhance;
+}
+function readSettingsForm() {
+  return { backendUrl: $('s-url').value.trim().replace(/\/+$/, ''), apiKey: $('s-key').value.trim(),
+           fontPt: Number($('s-font').value) || 11, enhance: $('s-enhance').checked };
+}
+
+async function api(path, opts = {}) {
+  const headers = Object.assign({ 'ngrok-skip-browser-warning': '1' }, opts.headers || {});
+  if (settings.apiKey) headers['X-API-Key'] = settings.apiKey;
+  let r;
+  try {
+    r = await fetch(settings.backendUrl + path, Object.assign({}, opts, { headers }));
+  } catch (e) {
+    throw new Error(`Can't reach the model server at ${settings.backendUrl}. Is it running? ` +
+      (settings.backendUrl.includes('localhost') || settings.backendUrl.includes('127.0.0.1')
+        ? 'Chrome often blocks localhost from Docs; use the https tunnel URL that start.ps1 prints (⚙ Settings).' : ''));
+  }
+  let data = null;
+  try { data = await r.json(); } catch (e) { /* non-JSON */ }
+  if (!r.ok) throw new Error((data && data.detail) || `Server error ${r.status}`);
+  return data;
+}
+
+// Settings live in Apps Script user properties; if Google's storage refuses (e.g. PERMISSION_DENIED
+// when several Google accounts are signed in), fall back to this browser's localStorage.
+const LS_KEY = 'photoLatexSettings';
+function lsLoad() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; } }
+function lsSave(s) { try { localStorage.setItem(LS_KEY, JSON.stringify(s)); return true; } catch (e) { return false; } }
+
+$('btn-save').onclick = async () => {
+  status('Saving…', '', true);
+  const form = readSettingsForm();
+  try {
+    settings = await gs('saveSettings', form); lsSave(settings);
+    fillSettingsForm(); status('Settings saved.', 'ok');
+  } catch (e) {
+    settings = Object.assign(settings, form);
+    if (lsSave(settings)) { fillSettingsForm(); status("Saved in this browser only (Google's storage refused: " + (e.message || e) + ').', 'ok'); }
+    else status('Could not save settings: ' + (e.message || e), 'err');
+  }
+};
+$('btn-selftest').onclick = async () => {
+  status('Running self-test…', '', true);
+  try {
+    const lines = await gs('selfTest');
+    $('status').className = lines.some((l) => l.startsWith('✗')) ? 'err' : 'ok';
+    $('status').innerHTML = lines.map(escapeHtml).join('<br>');
+  } catch (e) {
+    status('✗ Could not even reach the script: ' + (e.message || e), 'err');
+  }
+};
+$('btn-test').onclick = async () => {
+  settings = Object.assign(settings, readSettingsForm());
+  status('Testing…', '', true);
+  try {
+    const h = await api('/health');
+    if (h.error) status('Server is up but the model failed to load: ' + h.error, 'err');
+    else if (!h.model_loaded) status('Server is up, model still loading. Give it a minute.', 'ok');
+    else status('Connected. Model ready ✓', 'ok');
+  } catch (e) { status(e.message, 'err'); }
+};
+
+/* ======================================================================= image + crop */
+let src = null;        // canvas holding the current (rotated) full image
+let crop = null;       // {x,y,w,h} in src pixels, or null = whole image
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+let viewScale = 1;     // canvas px per src px
+
+function loadImageFromBlob(blob) {
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const max = 2400, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    setSource(c);
+  };
+  img.onerror = () => status("That file doesn't look like an image.", 'err');
+  img.src = url;
+}
+function loadImageFromDataUrl(dataUrl) { fetch(dataUrl).then((r) => r.blob()).then(loadImageFromBlob); }
+
+function setSource(c) {
+  src = c; crop = null;
+  show('sec-crop', true); show('sec-camera', false); show('sec-popup', false);
+  draw();
+  status('Crop to the formula, then press Convert.');
+  $('sec-crop').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function draw() {
+  if (!src) return;
+  const cssW = $('editor').clientWidth || 276;
+  viewScale = Math.min(cssW / src.width, 360 / src.height);
+  const dpr = window.devicePixelRatio || 1;
+  canvas.style.width = Math.round(src.width * viewScale) + 'px';
+  canvas.style.height = Math.round(src.height * viewScale) + 'px';
+  canvas.width = Math.round(src.width * viewScale * dpr);
+  canvas.height = Math.round(src.height * viewScale * dpr);
+  const s = viewScale * dpr;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+  if (crop && crop.w > 2 && crop.h > 2) {
+    ctx.fillStyle = 'rgba(32,33,36,.55)';
+    ctx.beginPath();
+    ctx.rect(0, 0, canvas.width, canvas.height);
+    ctx.rect(crop.x * s, crop.y * s, crop.w * s, crop.h * s);
+    ctx.fill('evenodd');
+    ctx.strokeStyle = '#1a73e8'; ctx.lineWidth = 2 * dpr;
+    ctx.strokeRect(crop.x * s, crop.y * s, crop.w * s, crop.h * s);
+  }
+}
+
+(function cropInteraction() {
+  let start = null;
+  const toSrc = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return { x: Math.max(0, Math.min(src.width, (e.clientX - r.left) / viewScale)),
+             y: Math.max(0, Math.min(src.height, (e.clientY - r.top) / viewScale)) };
+  };
+  canvas.addEventListener('pointerdown', (e) => { if (!src) return; canvas.setPointerCapture(e.pointerId); start = toSrc(e); crop = null; });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!start) return; const p = toSrc(e);
+    crop = { x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: Math.abs(p.x - start.x), h: Math.abs(p.y - start.y) };
+    draw();
+  });
+  canvas.addEventListener('pointerup', () => { start = null; if (crop && (crop.w < 8 || crop.h < 8)) crop = null; draw(); });
+})();
+
+$('btn-reset-crop').onclick = () => { crop = null; draw(); };
+$('btn-rotate').onclick = () => {
+  if (!src) return;
+  const c = document.createElement('canvas'); c.width = src.height; c.height = src.width;
+  const x = c.getContext('2d'); x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(src, 0, 0);
+  src = c; crop = null; draw();
+};
+
+function croppedDataUrl() {
+  const r = crop || { x: 0, y: 0, w: src.width, h: src.height };
+  const pad = crop ? Math.round(Math.min(r.w, r.h) * 0.06) : 0;   // small margin helps the model
+  const x = Math.max(0, Math.floor(r.x - pad)), y = Math.max(0, Math.floor(r.y - pad));
+  const w = Math.min(src.width - x, Math.ceil(r.w + 2 * pad)), h = Math.min(src.height - y, Math.ceil(r.h + 2 * pad));
+  const k = Math.min(1, 1600 / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+  cx.drawImage(src, x, y, w, h, 0, 0, c.width, c.height);
+  return c.toDataURL('image/png');
+}
+
+/* ======================================================================= inputs */
+$('drop').onclick = () => $('file').click();
+$('drop').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') $('file').click(); };
+$('file').onchange = (e) => { const f = e.target.files[0]; if (f) loadImageFromBlob(f); e.target.value = ''; };
+['dragenter', 'dragover'].forEach((t) => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach((t) => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', (e) => {
+  const f = [...(e.dataTransfer.files || [])].find((f) => f.type.startsWith('image/'));
+  if (f) loadImageFromBlob(f); else status('Drop an image file.', 'err');
+});
+document.addEventListener('paste', (e) => {
+  const item = [...(e.clipboardData && e.clipboardData.items || [])].find((i) => i.type.startsWith('image/'));
+  if (!item) return;          // plain text paste (e.g. into the LaTeX box) behaves normally
+  e.preventDefault();
+  loadImageFromBlob(item.getAsFile());
+});
+
+/* ----- webcam: try inside the sidebar first, fall back to a popup served by the backend */
+let camStream = null, popupTimer = null, popupWin = null;
+
+$('btn-camera').onclick = async () => {
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no camera API');
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    $('video').srcObject = camStream;
+    show('sec-camera', true); show('sec-crop', false);
+    status('Hold the formula up to the camera and press Take photo.');
+  } catch (e) {
+    openCameraPopup();   // Docs sidebars usually aren't allowed to use the camera directly
+  }
+};
+function stopCamera() { if (camStream) camStream.getTracks().forEach((t) => t.stop()); camStream = null; show('sec-camera', false); }
+$('btn-cam-cancel').onclick = () => { stopCamera(); status(''); };
+$('btn-snap').onclick = () => {
+  const v = $('video'), c = document.createElement('canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+  stopCamera(); setSource(c);
+};
+
+function openCameraPopup() {
+  const sid = randomId();
+  popupWin = window.open(settings.backendUrl + '/capture?session=' + sid, 'latexcam', 'width=780,height=760');
+  if (!popupWin) { status('The camera window was blocked. Allow pop-ups for docs.google.com and try again.', 'err'); return; }
+  show('sec-popup', true);
+  status('');
+  const started = Date.now();
+  clearInterval(popupTimer);
+  popupTimer = setInterval(async () => {
+    if (Date.now() - started > 5 * 60 * 1000) { cancelPopup(); status('Camera timed out.', 'err'); return; }
+    try {
+      const r = await api('/session/' + sid);
+      if (r && r.ready) { cancelPopup(true); loadImageFromDataUrl(r.image); }
+    } catch (e) { /* keep polling */ }
+  }, 1200);
+}
+function cancelPopup(keepWin) {
+  clearInterval(popupTimer); popupTimer = null; show('sec-popup', false);
+  if (!keepWin && popupWin && !popupWin.closed) popupWin.close();
+}
+$('btn-popup-cancel').onclick = () => { cancelPopup(); status(''); };
+
+/* ======================================================================= recognize */
+$('btn-recognize').onclick = async () => {
+  if (!src) return;
+  const btn = $('btn-recognize'); btn.disabled = true;
+  status('Reading the formula… (a few seconds on CPU)', '', true);
+  try {
+    const res = await api('/predict', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: croppedDataUrl(), enhance: settings.enhance }),
+    });
+    setLatex(res.latex);
+    status(`Done in ${(res.ms / 1000).toFixed(1)}s. Check the preview, fix anything that's off, then insert.`, 'ok');
+  } catch (e) {
+    status(e.message, 'err');
+  } finally { btn.disabled = false; }
+};
+
+/* ======================================================================= LaTeX preview + insert */
+let displayMode = false, replacing = false, previewTimer = null;
+
+function setLatex(latex, opts = {}) {
+  $('latex').value = latex;
+  replacing = !!opts.replacing;
+  if (opts.display !== undefined) setMode(opts.display);
+  $('btn-insert').textContent = replacing ? 'Replace equation' : 'Insert equation';
+  show('sec-result', true);
+  renderPreview();
+  $('sec-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function setMode(d) {
+  displayMode = d;
+  $('mode-inline').classList.toggle('on', !d); $('mode-display').classList.toggle('on', d);
+  renderPreview();
+}
+$('mode-inline').onclick = () => setMode(false);
+$('mode-display').onclick = () => setMode(true);
+$('latex').addEventListener('input', () => { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 200); });
+
+async function mathjaxReady() {
+  // window.MathJax is our config object until the script loads and replaces it.
+  for (let i = 0; i < 150; i++) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) { await MathJax.startup.promise; return; }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  throw new Error('MathJax failed to load (are you offline?)');
+}
+
+/** LaTeX -> standalone <svg> element; throws on TeX errors. */
+async function texToSvg(latex, display) {
+  await mathjaxReady();
+  const node = await MathJax.tex2svgPromise(latex, { display });
+  const svg = node.querySelector('svg');
+  const err = svg.querySelector('[data-mjx-error]');
+  if (err) throw new Error('LaTeX error: ' + err.getAttribute('data-mjx-error'));
+  return svg;
+}
+
+async function renderPreview() {
+  const latex = $('latex').value.trim();
+  const box = $('preview');
+  $('btn-insert').disabled = !latex;
+  if (!latex) { box.innerHTML = '<span class="hint">Nothing to preview</span>'; return; }
+  try {
+    const svg = await texToSvg(latex, displayMode);
+    if ($('latex').value.trim() !== latex) return;   // stale render
+    box.innerHTML = ''; box.appendChild(svg);
+  } catch (e) {
+    box.innerHTML = '<span class="err">' + escapeHtml(e.message) + '</span>';
+  }
+}
+
+/** Render LaTeX to a crisp PNG sized to match the document text. */
+async function texToPng(latex, display) {
+  const svg = await texToSvg(latex, display);
+  const fontPx = settings.fontPt * 96 / 72;
+  const exPx = fontPx * 0.5;                       // MathJax ex ≈ half an em
+  const wEx = parseFloat(svg.getAttribute('width')), hEx = parseFloat(svg.getAttribute('height'));
+  const w = wEx * exPx, h = hEx * exPx;
+  const SCALE = 3, PAD = 1;
+  svg.setAttribute('width', w * SCALE); svg.setAttribute('height', h * SCALE);
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  svg.style.color = '#000';
+  const xml = new XMLSerializer().serializeToString(svg).replace(/currentColor/g, '#000');
+  const img = new Image();
+  await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('Could not rasterize the equation')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml); });
+  const c = document.createElement('canvas');
+  c.width = Math.ceil((w + 2 * PAD) * SCALE); c.height = Math.ceil((h + 2 * PAD) * SCALE);
+  c.getContext('2d').drawImage(img, PAD * SCALE, PAD * SCALE, w * SCALE, h * SCALE);
+  return { base64: c.toDataURL('image/png').split(',')[1], w: w + 2 * PAD, h: h + 2 * PAD };
+}
+
+$('btn-insert').onclick = async () => {
+  const latex = $('latex').value.trim(); if (!latex) return;
+  const btn = $('btn-insert'); btn.disabled = true;
+  status(replacing ? 'Replacing…' : 'Inserting…', '', true);
+  let png;
+  try {
+    png = await texToPng(latex, displayMode);
+    const how = await gs('insertEquation', png.base64, latex, png.w, png.h, displayMode);
+    status(how === 'replaced' ? 'Equation updated ✓' : 'Inserted ✓  Click it later and use “Edit selected equation” to change it.', 'ok');
+    replacing = false; $('btn-insert').textContent = 'Insert equation';
+  } catch (e) {
+    // Google refused the call (usually PERMISSION_DENIED from a multi-account mismatch).
+    // Fallback that needs no Apps Script: put the equation image on the clipboard.
+    if (png && await copyPngToClipboard(png.base64)) {
+      status('Google blocked the direct insert (' + (e.message || e) + '). The equation image is on your clipboard: click in the doc and press Ctrl+V.', 'ok');
+    } else {
+      status(e.message || String(e), 'err');
+    }
+  } finally { btn.disabled = false; }
+};
+
+async function copyPngToClipboard(b64) {
+  try {
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Blob([bytes], { type: 'image/png' }) })]);
+    return true;
+  } catch (err) { return false; }
+}
+
+$('btn-insert-text').onclick = async () => {
+  const latex = $('latex').value.trim(); if (!latex) return;
+  try { await gs('insertLatexText', latex, displayMode); status('Inserted as text ✓', 'ok'); }
+  catch (e) { status(e.message, 'err'); }
+};
+
+$('btn-copy').onclick = async () => {
+  const ta = $('latex');
+  try { await navigator.clipboard.writeText(ta.value); }
+  catch (e) { ta.select(); document.execCommand('copy'); }
+  status('LaTeX copied.', 'ok');
+};
+
+$('btn-load-sel').onclick = async () => {
+  status('Looking for a selected equation…', '', true);
+  try {
+    const eq = await gs('getSelectedEquation');
+    if (!eq) { status('Click an equation inserted by this add-on first, then press this again.', 'err'); return; }
+    setLatex(eq.latex, { replacing: true, display: eq.display });
+    status('Loaded. Edit the LaTeX, then press Replace equation.', 'ok');
+  } catch (e) { status(e.message, 'err'); }
+};
+
+/* ======================================================================= boot */
+window.addEventListener('resize', draw);
+gs('getSettings').catch(() => lsLoad() || settings).then((s) => {
+  const local = lsLoad();
+  // prefer whichever has a key set (Google storage may be empty if saving fell back to the browser)
+  settings = (!s.apiKey && local && local.apiKey) ? local : s;
+  fillSettingsForm();
+  api('/health').then((h) => {
+    if (h.error) status('Model failed to load on the server: ' + h.error, 'err');
+    else if (!h.model_loaded) status('Model server is warming up…');
+  }).catch(() => { $('settings').open = true; status('Model server not reachable. Start it and paste its URL + key in Settings.', 'err'); });
+}).catch((e) => status(e.message, 'err'));
+</script>
+</body>
+</html>

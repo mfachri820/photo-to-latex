@@ -1,0 +1,10 @@
+# Install CPU PyTorch first (much smaller than the CUDA build):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# (with an NVIDIA GPU, use the CUDA index instead, e.g. .../whl/cu124)
+texteller>=1.0.2
+fastapi>=0.115
+starlette>=0.46   # CORSMiddleware(allow_private_network=...)
+uvicorn[standard]
+python-multipart
+pillow
+numpy

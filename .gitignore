@@ -1,0 +1,20 @@
+# secrets / local state
+backend/.api_key
+.env
+
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# tunnel binary if downloaded locally
+backend/bin/
+
+# editor / tool caches (contain local paths)
+.github/modernize/
+.vscode/
+.claude/
+
+# OS
+Thumbs.db
+.DS_Store
