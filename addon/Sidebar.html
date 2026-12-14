@@ -11,76 +11,104 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
 <style>
+  :root { --blue:#1a73e8; --blue-d:#1765cc; --blue-l:#e8f0fe; --ink:#202124; --mute:#5f6368;
+          --line:#e3e6ea; --bg:#f6f8fb; --red:#d93025; --green:#188038; --r:10px; }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 12px; font: 13px/1.4 Roboto, Arial, sans-serif; color: #202124; }
-  h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: #5f6368; text-transform: uppercase; letter-spacing: .04em; }
-  section { margin-bottom: 16px; }
+  body { margin: 0; padding: 12px; font: 13px/1.45 "Google Sans", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; align-items: center; gap: 8px; margin: 2px 2px 12px; }
+  header .logo { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: #fff;
+                 font: italic 600 15px/1 "Times New Roman", serif; background: linear-gradient(135deg, #4285f4, #1a73e8 60%, #1558b0);
+                 box-shadow: 0 2px 6px rgba(26,115,232,.35); }
+  header .t { font-weight: 600; font-size: 14px; }
+  header .s { color: var(--mute); font-size: 11.5px; }
+  section { margin-bottom: 12px; }
+  section.card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 12px;
+                 box-shadow: 0 1px 2px rgba(60,64,67,.06); animation: in .2s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } }
+  h2 { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; margin: 0 0 10px; color: var(--ink); }
+  h2 .n { width: 20px; height: 20px; border-radius: 50%; background: var(--blue-l); color: var(--blue);
+          display: grid; place-items: center; font-size: 11px; font-weight: 700; }
   .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .row.end { justify-content: flex-end; }
-  button { font: inherit; border: 1px solid #dadce0; background: #fff; color: #1a73e8; border-radius: 4px;
-           padding: 6px 10px; cursor: pointer; font-weight: 500; }
-  button:hover:not(:disabled) { background: #f6f9fe; }
-  button.primary { background: #1a73e8; border-color: #1a73e8; color: #fff; }
-  button.primary:hover:not(:disabled) { background: #1765cc; }
+  button { font: inherit; border: 1px solid #dadce0; background: #fff; color: var(--blue); border-radius: 8px;
+           padding: 6px 12px; cursor: pointer; font-weight: 500; transition: background .15s, box-shadow .15s, border-color .15s; }
+  button:hover:not(:disabled) { background: #f6f9fe; border-color: #c6dafc; }
+  button:focus-visible, input:focus, textarea:focus, #drop:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(26,115,232,.2); border-color: var(--blue); }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 1px 3px rgba(26,115,232,.35); }
+  button.primary:hover:not(:disabled) { background: var(--blue-d); box-shadow: 0 2px 6px rgba(26,115,232,.4); }
   button:disabled { opacity: .45; cursor: default; }
-  button.link { border: 0; padding: 2px 4px; background: none; }
+  button.link { border: 0; padding: 4px 6px; background: none; }
+  button.link:hover:not(:disabled) { background: var(--blue-l); }
   .grow { flex: 1; }
   input[type=text], input[type=password], input[type=number], textarea {
-    font: inherit; width: 100%; padding: 6px 8px; border: 1px solid #dadce0; border-radius: 4px; }
-  textarea { font-family: "Roboto Mono", Consolas, monospace; font-size: 12px; min-height: 72px; resize: vertical; }
-  label.f { display: block; margin: 6px 0 2px; color: #5f6368; font-size: 12px; }
+    font: inherit; width: 100%; padding: 7px 9px; border: 1px solid #dadce0; border-radius: 8px; background: #fff;
+    transition: border-color .15s, box-shadow .15s; }
+  textarea { font-family: "Roboto Mono", Consolas, monospace; font-size: 12px; min-height: 72px; resize: vertical; background: #fafbfc; }
+  label.f { display: block; margin: 8px 0 3px; color: var(--mute); font-size: 12px; }
+  input[type=checkbox] { accent-color: var(--blue); vertical-align: -2px; }
 
-  #drop { border: 2px dashed #dadce0; border-radius: 8px; padding: 18px 10px; text-align: center; color: #5f6368;
-          cursor: pointer; transition: border-color .15s, background .15s; }
-  #drop.over { border-color: #1a73e8; background: #e8f0fe; }
-  #drop b { color: #1a73e8; }
-  #drop small { display: block; margin-top: 4px; }
+  #drop { border: 1.5px dashed #c3ccd8; border-radius: var(--r); padding: 20px 10px; text-align: center; color: var(--mute);
+          cursor: pointer; background: #fbfcfe; transition: border-color .15s, background .15s, transform .15s; }
+  #drop:hover { border-color: var(--blue); background: #f6f9fe; }
+  #drop.over { border-color: var(--blue); background: var(--blue-l); transform: scale(1.01); }
+  #drop .ic { display: block; margin: 0 auto 6px; color: var(--blue); }
+  #drop b { color: var(--blue); }
+  #drop small { display: block; margin-top: 6px; color: #80868b; }
+  kbd { font: 11px "Roboto Mono", Consolas, monospace; background: #fff; border: 1px solid #dadce0; border-bottom-width: 2px;
+        border-radius: 4px; padding: 0 4px; color: var(--ink); }
 
-  #editor { position: relative; border-radius: 6px; overflow: hidden; background: #f1f3f4; touch-action: none; }
-  #editor canvas { display: block; width: 100%; cursor: crosshair; }
-  #video { width: 100%; border-radius: 6px; background: #000; display: block; }
-  .hint { color: #5f6368; font-size: 12px; margin: 4px 0; }
+  #editor { position: relative; border-radius: 8px; overflow: hidden; background: #eef1f4; touch-action: none; }
+  #editor canvas { display: block; margin: 0 auto; cursor: crosshair; }
+  #video { width: 100%; border-radius: 8px; background: #000; display: block; }
+  .hint { color: var(--mute); font-size: 12px; margin: 6px 0; }
 
-  #preview { min-height: 48px; border: 1px solid #e8eaed; border-radius: 6px; padding: 10px; overflow-x: auto;
-             display: flex; align-items: center; justify-content: center; background: #fff; }
+  #preview { min-height: 56px; border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto;
+             display: flex; align-items: center; justify-content: center;
+             background: #fff radial-gradient(#eef1f5 1px, transparent 1px) 0 0/10px 10px; }
   #preview svg { max-width: 100%; height: auto; }
-  #preview .err { color: #d93025; font-size: 12px; }
+  #preview .err { color: var(--red); font-size: 12px; }
 
-  .seg { display: inline-flex; border: 1px solid #dadce0; border-radius: 4px; overflow: hidden; }
-  .seg button { border: 0; border-radius: 0; color: #5f6368; padding: 5px 10px; }
-  .seg button.on { background: #e8f0fe; color: #1a73e8; }
+  .seg { display: inline-flex; background: #f1f3f4; border-radius: 8px; padding: 2px; }
+  .seg button { border: 0; border-radius: 6px; color: var(--mute); padding: 4px 10px; background: none; box-shadow: none; }
+  .seg button.on { background: #fff; color: var(--blue); box-shadow: 0 1px 2px rgba(60,64,67,.2); }
 
-  #status { min-height: 18px; font-size: 12px; color: #5f6368; margin-top: 6px; }
-  #status.err { color: #d93025; }
-  #status.ok { color: #188038; }
-  .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid #c6dafc; border-top-color: #1a73e8;
+  #status { font-size: 12px; color: var(--mute); margin: 0 0 12px; }
+  #status:empty { display: none; }
+  #status:not(:empty) { padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+  #status.err { color: var(--red); background: #fce8e6; border-color: #f6c7c2; }
+  #status.ok { color: var(--green); background: #e6f4ea; border-color: #c4e5cd; }
+  .spin { display: inline-block; width: 12px; height: 12px; border: 2px solid #c6dafc; border-top-color: var(--blue);
           border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
   @keyframes s { to { transform: rotate(360deg); } }
 
-  details { border: 1px solid #e8eaed; border-radius: 6px; padding: 6px 10px; }
-  details summary { cursor: pointer; color: #5f6368; font-weight: 500; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; }
+  details summary { cursor: pointer; color: var(--mute); font-weight: 500; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: '▸'; float: right; transition: transform .15s; }
+  details[open] summary { margin-bottom: 4px; }
+  details[open] summary::after { transform: rotate(90deg); }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 
 <!-- 1. Photo ---------------------------------------------------------------- -->
-<section id="sec-input">
-  <h2>1 · Photo</h2>
+<section class="card" id="sec-input">
+  <h2><span class="n">1</span>Add a photo</h2>
   <div id="drop" tabindex="0">
-    <b>Upload a photo</b>, drop it here,<br>or press <b>Ctrl+V</b> to paste
-    <small>JPG / PNG of a handwritten or printed formula</small>
+    <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Upload a photo</b> or drop it here<br>or paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>
+    <small>JPG or PNG, handwritten or printed</small>
   </div>
   <input type="file" id="file" accept="image/*" hidden>
   <div class="row" style="margin-top:8px">
-    <button id="btn-camera">📷 Use webcam</button>
+    <button id="btn-camera">Use webcam</button>
     <span class="grow"></span>
-    <button class="link" id="btn-load-sel" title="Click an equation in the doc first">✎ Edit selected equation</button>
+    <button class="link" id="btn-load-sel" title="Click an equation in the doc first">Edit selected equation</button>
   </div>
 </section>
 
 <!-- Webcam (in-sidebar, when the browser allows it) -->
-<section id="sec-camera" hidden>
+<section class="card" id="sec-camera" hidden>
   <video id="video" autoplay playsinline muted></video>
   <div class="row end" style="margin-top:6px">
     <button id="btn-cam-cancel">Cancel</button>
@@ -89,27 +117,27 @@
 </section>
 
 <!-- Waiting for the popup camera window -->
-<section id="sec-popup" hidden>
+<section class="card" id="sec-popup" hidden>
   <p class="hint"><span class="spin"></span>Take the photo in the camera window that just opened…</p>
   <div class="row end"><button id="btn-popup-cancel">Cancel</button></div>
 </section>
 
 <!-- 2. Crop + recognize ------------------------------------------------------ -->
-<section id="sec-crop" hidden>
-  <h2>2 · Crop to the formula</h2>
+<section class="card" id="sec-crop" hidden>
+  <h2><span class="n">2</span>Crop to the formula</h2>
   <div id="editor"><canvas id="canvas"></canvas></div>
   <p class="hint">Drag a box around just the formula. Tighter crops give better results.</p>
   <div class="row">
-    <button id="btn-rotate" title="Rotate 90°">⟳ Rotate</button>
+    <button id="btn-rotate" title="Rotate 90°">Rotate</button>
     <button id="btn-reset-crop">Reset crop</button>
     <span class="grow"></span>
-    <button class="primary" id="btn-recognize">Convert →</button>
+    <button class="primary" id="btn-recognize">Convert</button>
   </div>
 </section>
 
 <!-- 3. LaTeX ----------------------------------------------------------------- -->
-<section id="sec-result" hidden>
-  <h2>3 · Check &amp; insert</h2>
+<section class="card" id="sec-result" hidden>
+  <h2><span class="n">3</span>Check &amp; insert</h2>
   <div id="preview"></div>
   <label class="f" for="latex">LaTeX (edit to fix mistakes; the preview updates live)</label>
   <textarea id="latex" spellcheck="false"></textarea>
@@ -133,7 +161,7 @@
 <!-- Settings ----------------------------------------------------------------- -->
 <section style="margin-top:14px">
   <details id="settings">
-    <summary>⚙ Settings</summary>
+    <summary>Settings</summary>
     <label class="f" for="s-url">Model server URL</label>
     <input type="text" id="s-url" placeholder="https://xxxx.trycloudflare.com">
     <label class="f" for="s-key">API key <span style="color:#9aa0a6">(printed by the server)</span></label>
@@ -190,7 +218,7 @@ async function api(path, opts = {}) {
   } catch (e) {
     throw new Error(`Can't reach the model server at ${settings.backendUrl}. Is it running? ` +
       (settings.backendUrl.includes('localhost') || settings.backendUrl.includes('127.0.0.1')
-        ? 'Chrome often blocks localhost from Docs; use the https tunnel URL that start.ps1 prints (⚙ Settings).' : ''));
+        ? 'Chrome often blocks localhost from Docs; use the https tunnel URL that start.ps1 prints (Settings).' : ''));
   }
   let data = null;
   try { data = await r.json(); } catch (e) { /* non-JSON */ }
@@ -223,7 +251,7 @@ $('btn-selftest').onclick = async () => {
     $('status').className = lines.some((l) => l.startsWith('✗')) ? 'err' : 'ok';
     $('status').innerHTML = lines.map(escapeHtml).join('<br>');
   } catch (e) {
-    status('✗ Could not even reach the script: ' + (e.message || e), 'err');
+    status('Could not reach the script: ' + (e.message || e), 'err');
   }
 };
 $('btn-test').onclick = async () => {
@@ -233,7 +261,7 @@ $('btn-test').onclick = async () => {
     const h = await api('/health');
     if (h.error) status('Server is up but the model failed to load: ' + h.error, 'err');
     else if (!h.model_loaded) status('Server is up, model still loading. Give it a minute.', 'ok');
-    else status('Connected. Model ready ✓', 'ok');
+    else status('Connected. Model ready.', 'ok');
   } catch (e) { status(e.message, 'err'); }
 };
 
@@ -270,7 +298,8 @@ function setSource(c) {
 function draw() {
   if (!src) return;
   const cssW = $('editor').clientWidth || 276;
-  viewScale = Math.min(cssW / src.width, 360 / src.height);
+  const maxH = Math.min(360, Math.round(cssW * 0.75));   // keep tall (rotated) photos from stretching the sidebar
+  viewScale = Math.min(cssW / src.width, maxH / src.height);
   const dpr = window.devicePixelRatio || 1;
   canvas.style.width = Math.round(src.width * viewScale) + 'px';
   canvas.style.height = Math.round(src.height * viewScale) + 'px';
@@ -486,7 +515,7 @@ $('btn-insert').onclick = async () => {
   try {
     png = await texToPng(latex, displayMode);
     const how = await gs('insertEquation', png.base64, latex, png.w, png.h, displayMode);
-    status(how === 'replaced' ? 'Equation updated ✓' : 'Inserted ✓  Click it later and use “Edit selected equation” to change it.', 'ok');
+    status(how === 'replaced' ? 'Equation updated.' : 'Inserted. To change it later, click it and use Edit selected equation.', 'ok');
     replacing = false; $('btn-insert').textContent = 'Insert equation';
   } catch (e) {
     // Google refused the call (usually PERMISSION_DENIED from a multi-account mismatch).
@@ -509,7 +538,7 @@ async function copyPngToClipboard(b64) {
 
 $('btn-insert-text').onclick = async () => {
   const latex = $('latex').value.trim(); if (!latex) return;
-  try { await gs('insertLatexText', latex, displayMode); status('Inserted as text ✓', 'ok'); }
+  try { await gs('insertLatexText', latex, displayMode); status('Inserted as text.', 'ok'); }
   catch (e) { status(e.message, 'err'); }
 };
 
@@ -540,7 +569,7 @@ gs('getSettings').catch(() => lsLoad() || settings).then((s) => {
   api('/health').then((h) => {
     if (h.error) status('Model failed to load on the server: ' + h.error, 'err');
     else if (!h.model_loaded) status('Model server is warming up…');
-  }).catch(() => { $('settings').open = true; status('Model server not reachable. Start it and paste its URL + key in Settings.', 'err'); });
+  }).catch(() => { $('settings').open = true; status("Can't reach the model server. Start it, then add its URL and key in Settings.", 'err'); });
 }).catch((e) => status(e.message, 'err'));
 </script>
 </body>

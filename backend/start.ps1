@@ -10,6 +10,17 @@ $py = Join-Path $here '.venv\Scripts\python.exe'
 if (-not (Test-Path $py)) { throw "No venv found at $py. See README.md -> Setup." }
 
 $port = if ($env:PORT) { $env:PORT } else { '8000' }
+
+# A server left over from an earlier run (e.g. a closed terminal) still holds the port; stop it.
+Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
+  Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object {
+    $old = Get-Process -Id $_ -ErrorAction SilentlyContinue
+    if ($old) {
+      Write-Host "Port $port is taken by an old $($old.ProcessName) (PID $($old.Id)); stopping it." -ForegroundColor Yellow
+      Stop-Process -Id $old.Id -Force
+    }
+  }
+Start-Sleep -Milliseconds 500
 $server = Start-Process -FilePath $py -ArgumentList "`"$(Join-Path $here 'server.py')`"" `
           -WorkingDirectory $here -NoNewWindow -PassThru
 
