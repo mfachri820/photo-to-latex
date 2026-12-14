@@ -136,8 +136,29 @@ encoder frozen, 10 minutes on a CPU. Scored on the excerpt's 100 `test` inks, wh
 
 Read these with care: it is a tiny run and a small test set (100 inks), so expect noise of several points.
 The test inks are clean digital handwriting from the same dataset as the training data. That says little
-about phone photos of paper, which is why the add-on also cleans up the photo before recognizing it. The
-full-dataset run has not been done yet.
+about phone photos of paper, which is why the add-on also cleans up the photo before recognizing it.
+
+**Results: capped run on the full dataset (CPU).** Trained on the full dataset's `train` + `synthetic`
+splits, but stopped after 300 optimizer steps (effective batch 8, so about 2,400 inks, a small fraction of
+the ~510k available). Encoder frozen, learning rate 5e-5, about 50 minutes on a CPU:
+
+```powershell
+& $py training\finetune.py --data training\data\mathwriting-2024 --out training\runs\mw-capped300 `
+    --train-splits train synthetic --max-steps 300 --batch-size 4 --grad-accum 2 --lr 5e-5 `
+    --freeze-encoder --eval-samples 0 --max-valid 100 --seed 1
+& $py training\evaluate.py --data training\data\mathwriting-2024 --split test --n 300 --model-dir training\runs\mw-capped300
+```
+
+Scored on 300 inks from the full `test` split (none of its files appear in the training or validation splits):
+
+| | Exact match | Character error rate |
+|---|---|---|
+| Pretrained TexTeller | 55.0% | 0.114 |
+| Fine-tuned (300 steps) | **87.0%** | **0.026** |
+
+On 200 `valid` inks the same model scored 87.5% / 0.019 (pretrained: 59.5% / 0.087), consistent with the
+test result. The same caveats apply: clean digital handwriting, a few points of noise. A complete epoch on
+the full dataset has not been run yet; on this CPU it would take about a week, so use a GPU for that.
 
 **Data license and credit.** MathWriting is © Google LLC, released under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): attribution required, non-commercial
