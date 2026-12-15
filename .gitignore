@@ -23,6 +23,6 @@ Thumbs.db
 training/data/
 # a full dataset extracted at the repo root
 mathwriting-2024*/
-training/runs/
+training/runs/**/checkpoint-*/
 *.safetensors
 *.tgz

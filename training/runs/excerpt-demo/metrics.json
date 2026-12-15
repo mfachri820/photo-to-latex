@@ -1,0 +1,128 @@
+{
+  "args": {
+    "data": "training/data/mathwriting-2024-excerpt",
+    "out": "training/runs/excerpt-demo",
+    "base": null,
+    "train_splits": [
+      "train",
+      "synthetic"
+    ],
+    "valid_split": "valid",
+    "max_train": null,
+    "max_valid": 100,
+    "eval_samples": 100,
+    "epochs": 2,
+    "max_steps": null,
+    "batch_size": 4,
+    "grad_accum": 2,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "warmup": 0.05,
+    "freeze_encoder": true,
+    "no_augment": false,
+    "max_tokens": 256,
+    "workers": 0,
+    "device": null,
+    "seed": 0,
+    "log_every": 5
+  },
+  "before": {
+    "n": 100,
+    "exact": 0.56,
+    "cer": 0.10812854442344046,
+    "seconds": 105.7
+  },
+  "val_loss_before": 0.6252902946428748,
+  "val_loss_best": 0.040933694203410434,
+  "train_seconds": 587.8,
+  "history": [
+    {
+      "step": 5,
+      "loss": 0.6610856041312217
+    },
+    {
+      "step": 10,
+      "loss": 0.22325688172131777
+    },
+    {
+      "step": 15,
+      "loss": 0.07346004387363791
+    },
+    {
+      "step": 20,
+      "loss": 0.11285826022503898
+    },
+    {
+      "step": 25,
+      "loss": 0.12240079464390874
+    },
+    {
+      "step": 30,
+      "loss": 0.0578006875468418
+    },
+    {
+      "step": 35,
+      "loss": 0.09827492929180152
+    },
+    {
+      "step": 40,
+      "loss": 0.08831163824070246
+    },
+    {
+      "step": 45,
+      "loss": 0.02146986701991409
+    },
+    {
+      "step": 50,
+      "loss": 0.02063322179019451
+    }
+  ],
+  "after": {
+    "n": 100,
+    "exact": 0.86,
+    "cer": 0.045368620037807186,
+    "seconds": 107.6
+  },
+  "examples": [
+    {
+      "reference": "|0|<|1|+|-2|",
+      "prediction": "\\[|0|<|1|+|-2|\\]"
+    },
+    {
+      "reference": "[\\begin{matrix}1&1\\\\ 0&1\\end{matrix}]",
+      "prediction": "\\[[\n\\begin{matrix}\n1&1\\\\\n0&1\n\\end{matrix}\n]\\]"
+    },
+    {
+      "reference": "c\\notin A",
+      "prediction": "\\[c\\notin A\\]"
+    },
+    {
+      "reference": "[\\begin{matrix}a&b\\\\ c&d\\\\ \\end{matrix}]",
+      "prediction": "\\[[\n\\begin{matrix}\na&b\\\\\nc&d\\\\\n\\end{matrix}\n]:\\]"
+    },
+    {
+      "reference": "\\rho(r)\\sim e^{-2Z_{\\alpha}r}",
+      "prediction": "\\[\\rho(r)\\sim e^{-2Z_{\\alpha}r}\\]"
+    },
+    {
+      "reference": "\\hat{\\beta}=(\\overline{y/x})",
+      "prediction": "\\[\\hat{\\beta}=(\\overline{y/x})\\]"
+    },
+    {
+      "reference": "\\frac{dP}{d\\tau}",
+      "prediction": "\\[\\frac{dP}{d\\tau}\\]"
+    },
+    {
+      "reference": "X_{i}=(Y|Y>K)",
+      "prediction": "\\[X_{i}=(Y|Y>K)\\]"
+    },
+    {
+      "reference": "T_{0}=2\\pi\\sqrt{\\frac{l}{g}}",
+      "prediction": "\\[T_{0}=2\\pi\\sqrt{\\frac{l}{g}}\\]"
+    },
+    {
+      "reference": "R_{x}=(R_{2}/R_{1})\\cdot R_{3}",
+      "prediction": "\\[R_{x}=(R_{2}/R_{1})\\cdot R_{3}\\]"
+    }
+  ]
+}

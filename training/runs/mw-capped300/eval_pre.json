@@ -1,0 +1,1608 @@
+{
+  "n": 200,
+  "exact": 0.595,
+  "cer": 0.08684102983244789,
+  "seconds": 215.4,
+  "rows": [
+    {
+      "file": "ae2afefd6eaade8f.inkml",
+      "reference": "X^{u5}",
+      "prediction": "\\[X^{u5}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 6
+    },
+    {
+      "file": "dee337dd1f3eabc8.inkml",
+      "reference": "|\\Psi(0)\\rangle=|1\\rangle",
+      "prediction": "\\[|E(0)\\rangle=|1\\rangle\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 25
+    },
+    {
+      "file": "ccd3ee40a82c5988.inkml",
+      "reference": "Q(x,y)=y-4x^{2}",
+      "prediction": "\\[Q(x,y)=y-4x^{2}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "file": "138576772aaf6bcb.inkml",
+      "reference": "u=2\\sqrt{-\\frac{p}{3}}",
+      "prediction": "\\[u=2 \\sqrt{- \\frac{p}{3}}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 22
+    },
+    {
+      "file": "dc4ea7fcec6ec3e4.inkml",
+      "reference": "-\\hat{y}",
+      "prediction": "\\[-\\hat{y}_{i}\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 8
+    },
+    {
+      "file": "7ad9407e8c04e6da.inkml",
+      "reference": "\\tilde{B}_{6}",
+      "prediction": "\\[\\tilde{B}_{6}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 13
+    },
+    {
+      "file": "5e2136e028d57f50.inkml",
+      "reference": "exp_{2}^{i-2}(n^{O(1)}))^{\\Sigma_{j}^{P}}",
+      "prediction": "\\[exp_{2}^{i-1}(n^{O(1)}))^{ \\sum_{j}^{P}}\\]",
+      "exact": false,
+      "ed": 5,
+      "ref_len": 41
+    },
+    {
+      "file": "e63b1d28b806b37a.inkml",
+      "reference": "f(f(x))=\\sum_{k=0}^{\\infty}\\frac{x^{k}}{k!}",
+      "prediction": "\\[f(f(x))= \\sum_{k=0}^{ \\infty} \\frac{x^{k}}{k!}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 43
+    },
+    {
+      "file": "d9916d0892908b75.inkml",
+      "reference": "h\\le(\\begin{matrix}k+l\\\\ k\\end{matrix})",
+      "prediction": "\\[h \\leq(\n\\begin{matrix}\nk+l \\\\\nk\n\\end{matrix}\n)\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 38
+    },
+    {
+      "file": "2e822ef194c47d22.inkml",
+      "reference": "[\\begin{matrix}1&1\\\\ 0&1\\end{matrix}]",
+      "prediction": "\\[[\n\\begin{matrix}\n1&1\\\\\n0&1\n\\end{matrix}\n]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 36
+    },
+    {
+      "file": "969b78dc70c365e7.inkml",
+      "reference": "\\tilde{W}_{t}=W_{t}-[W,X]_{t}",
+      "prediction": "\\[\\tilde{W}_{t}=W_{t}-[W,X]_{t}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 29
+    },
+    {
+      "file": "3952d81ce8f44195.inkml",
+      "reference": "\\int_{a}^{b}f(x)dx",
+      "prediction": "\\[\\int_a^b f(x)dx\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 18
+    },
+    {
+      "file": "17f9758261d00b1f.inkml",
+      "reference": "[x;h]=0",
+      "prediction": "\\[[x;h]=0\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 7
+    },
+    {
+      "file": "fdb49e2d5f0b718e.inkml",
+      "reference": "\\frac{-e^{-ikr}}{4\\pi r}",
+      "prediction": "\\[\\frac{-e^{-ikr}}{4\\pi r}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 23
+    },
+    {
+      "file": "f92e56b915615fdc.inkml",
+      "reference": "S^{n}\\subset R^{n+1}",
+      "prediction": "\\[S^n \\subset R^{n+1}\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 19
+    },
+    {
+      "file": "21aadeea51c101c4.inkml",
+      "reference": "\\phi^{X_{t}}(z)",
+      "prediction": "\\[\\phi^{X_{t}}(z)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "file": "d0ce2c025b3d7060.inkml",
+      "reference": "(r,z_{k_{+}}(r),\\theta)",
+      "prediction": "\\[(r,z_{k+1}(r), \\theta)\\]",
+      "exact": false,
+      "ed": 3,
+      "ref_len": 23
+    },
+    {
+      "file": "2f74774c3b68b72d.inkml",
+      "reference": "I(t)=I_{0}\\cdot e^{-\\frac{R_{2}}{L}t}",
+      "prediction": "\\[I(t)=I_{0} \\cdot e^{- \\frac{R_{2}}{L}t}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 36
+    },
+    {
+      "file": "df7713c67ebd1c23.inkml",
+      "reference": "O(h^{p+1})",
+      "prediction": "\\[O(h^{p+1})\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 10
+    },
+    {
+      "file": "fee104ef0f682c46.inkml",
+      "reference": "e^{\\int f(x)dx}",
+      "prediction": "\\[e^{\\int f(x)dx}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 14
+    },
+    {
+      "file": "11b43736d796768a.inkml",
+      "reference": "\\omega_{N}^{3(k+N/4)}=i\\omega_{N}^{3k}",
+      "prediction": "\\[w_{N}^{3(k+N/4)}=iw_{N}^{3k}\\]",
+      "exact": false,
+      "ed": 12,
+      "ref_len": 38
+    },
+    {
+      "file": "223339e8fa24cb1d.inkml",
+      "reference": "\\sum_{n=0}^{\\infty}\\frac{n+1}{2^{n}}",
+      "prediction": "\\[\\sum_{n=0}^{\\infty}\\frac{n+1}{2^{n}}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 36
+    },
+    {
+      "file": "64fb673f456cdeaa.inkml",
+      "reference": "A=(\\begin{matrix}1&0&2\\\\ 0&2&0\\\\ 1&1&0\\end{matrix})",
+      "prediction": "\\[A= \\left(\n\\begin{matrix}\n1&0&2 \\\\\n0&2&0 \\\\\n1&1&0\n\\end{matrix}\n\\right)\\]",
+      "exact": false,
+      "ed": 11,
+      "ref_len": 49
+    },
+    {
+      "file": "d6486b3a1399fb51.inkml",
+      "reference": "\\frac{f_{2}}{f_{1}}=10^{s/1000}",
+      "prediction": "\\[\\frac{P_{2}}{P_{1}}=10^{5/1000}\\]",
+      "exact": false,
+      "ed": 3,
+      "ref_len": 31
+    },
+    {
+      "file": "9a2f8edea4dc946a.inkml",
+      "reference": "\\int_{E}f(t)d\\mu(t)",
+      "prediction": "\\[\\int_{E}f(t)d \\mu(t)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 19
+    },
+    {
+      "file": "73165aa584bd6ad2.inkml",
+      "reference": "a(x)\\ge c>0",
+      "prediction": "\\[a(x) \\geq c>0\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 10
+    },
+    {
+      "file": "e1cb1f140bd02e50.inkml",
+      "reference": "Q(A/p_{i})",
+      "prediction": "\\[Q(A/p_{i})\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 10
+    },
+    {
+      "file": "3562c64030a92c1d.inkml",
+      "reference": "Y=P_{x}\\cdot x+P_{y}\\cdot y",
+      "prediction": "\\[Y=P_{x} \\cdot x+P_{y} \\cdot y\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 25
+    },
+    {
+      "file": "e103d501d3485de8.inkml",
+      "reference": "-logp(s|m)",
+      "prediction": "\\[- \\log p(s|m)\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 10
+    },
+    {
+      "file": "36602f26a4cf2a45.inkml",
+      "reference": "\\lambda=arctan\\sqrt{2}",
+      "prediction": "\\[\\lambda=acc \\tan \\sqrt{2}\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 22
+    },
+    {
+      "file": "af9ff2cc850f3125.inkml",
+      "reference": "S\\equiv\\frac{\\overline{D}}{\\sigma_{D}}",
+      "prediction": "\\[S \\equiv \\frac{ \\overline{D}}{ \\sigma_{D}}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 38
+    },
+    {
+      "file": "e130f9e0cbf6a76b.inkml",
+      "reference": "\\eta_{r}=\\frac{\\eta}{\\eta_{0}}=\\frac{t\\rho}{t_{0}\\rho_{0}}",
+      "prediction": "\\[\\eta_{r}= \\frac{ \\eta}{ \\eta_{0}}= \\frac{t_{ \\rho}}{t_{0} \\rho_{0}}\\]",
+      "exact": false,
+      "ed": 3,
+      "ref_len": 58
+    },
+    {
+      "file": "4c60b248dcfb5009.inkml",
+      "reference": "S\\equiv\\frac{\\overline{D}}{\\sigma_{D}}",
+      "prediction": "\\[S\\equiv\\frac{\\overline{D}}{\\sigma_{D}}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 38
+    },
+    {
+      "file": "4ae3b19df319e995.inkml",
+      "reference": "\\frac{dx}{dt}=c",
+      "prediction": "\\[\\frac{dx}{dt}=c\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "file": "cef240a95e795c79.inkml",
+      "reference": "\\tilde{u}\\in L^{2}(\\mathbb{R}^{n})",
+      "prediction": "\\[\\overline{u}\\in L^{2}(R^{n})\\]",
+      "exact": false,
+      "ed": 15,
+      "ref_len": 33
+    },
+    {
+      "file": "c8d3cd4679b7d946.inkml",
+      "reference": "g^{(c_{h})}",
+      "prediction": "\\[g^{(c_{h})}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 11
+    },
+    {
+      "file": "7082f6754288f7c2.inkml",
+      "reference": "sin[R]=[-1,1]",
+      "prediction": "\\[\\sin[R]=[-1,1]\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 13
+    },
+    {
+      "file": "1cacf167abdde403.inkml",
+      "reference": "(\\begin{matrix}6\\\\ 5\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\n6\\\\\n5\n\\end{matrix}\n).\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 32
+    },
+    {
+      "file": "f57b143d11c7a2dd.inkml",
+      "reference": "(F^{+})_{+}",
+      "prediction": "\\[(F^{+})_{+}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 11
+    },
+    {
+      "file": "969d5871849c2fe3.inkml",
+      "reference": "[A_{n}]",
+      "prediction": "\\[[A_{n}]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 7
+    },
+    {
+      "file": "85f7d6afe78bf726.inkml",
+      "reference": "-g^{(k)}",
+      "prediction": "\\[-g^{(k)}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 8
+    },
+    {
+      "file": "e556c90830c4c1b0.inkml",
+      "reference": "\\frac{\\partial u}{\\partial t}=F(u,t)",
+      "prediction": "\\[\\frac{\\partial u}{\\partial t}=F(u,t)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 34
+    },
+    {
+      "file": "0b835faf77bfe4fe.inkml",
+      "reference": "\\frac{ds}{dt}=0",
+      "prediction": "\\[\\frac{ds}{dt}=0\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "file": "2ef84f2e5fe3a6dc.inkml",
+      "reference": "\\frac{K_{i}}{K_{d}}=\\omega_{0}^{2}",
+      "prediction": "\\[\\frac{K_{i}}{K_{d}}=\\omega_{0}^{2}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 34
+    },
+    {
+      "file": "d46777884c442a8c.inkml",
+      "reference": "B\\rightarrow K^{*}l^{+}l^{-}",
+      "prediction": "\\[B \\rightarrow K^{*}l^{+}l^{-}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 27
+    },
+    {
+      "file": "d626202f9a6718de.inkml",
+      "reference": "Rg(x):=g(-x)",
+      "prediction": "\\[Rg(x):=g(-x)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 12
+    },
+    {
+      "file": "8d9beb1255283caf.inkml",
+      "reference": "F_{X}^{-1}(u)",
+      "prediction": "\\[F_{X}^{-1}(u)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 13
+    },
+    {
+      "file": "f1367a14203c2a92.inkml",
+      "reference": "\\int vds",
+      "prediction": "\\[\\int vds\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 7
+    },
+    {
+      "file": "5833b9087e20e47e.inkml",
+      "reference": "[f|\\partial D^{2}]\\notin N",
+      "prediction": "\\[[f| \\partial D^{2}] \\notin N\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 24
+    },
+    {
+      "file": "fcbbec9d3f7956ac.inkml",
+      "reference": "f(\\gamma^{\\prime},1_{\\gamma})=\\gamma^{\\prime}",
+      "prediction": "\\[f( \\gamma^{ \\prime},1_{ \\gamma})= \\gamma^{ \\prime}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 45
+    },
+    {
+      "file": "0a1635eee60b8578.inkml",
+      "reference": "Q(\\frac{1}{T_{2}}-\\frac{1}{T_{1}})",
+      "prediction": "\\[Q \\left( \\frac{1}{T_{2}}- \\frac{1}{T_{1}} \\right)\\]",
+      "exact": false,
+      "ed": 11,
+      "ref_len": 34
+    },
+    {
+      "file": "2bb6ce3d52911a3e.inkml",
+      "reference": "L_{n+l}^{2l+1}(\\rho)",
+      "prediction": "\\[L_{n+1}^{2l+1}( \\rho)\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 20
+    },
+    {
+      "file": "7f12acfe6481ec8b.inkml",
+      "reference": "[\\begin{matrix}3&4&5\\\\ 4&7\\\\ 6\\end{matrix}]",
+      "prediction": "\\[[\n\\begin{matrix}\n3&4&5\\\\\n4&7\\\\\n6\n\\end{matrix}\n]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 41
+    },
+    {
+      "file": "27eda9fb91ef6ba6.inkml",
+      "reference": "\\tilde{B}_{n}",
+      "prediction": "\\[\\tilde{B}_{n}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 13
+    },
+    {
+      "file": "ea03082cc89a259f.inkml",
+      "reference": "s\\{\\begin{matrix}8\\\\ 3\\end{matrix}\\}",
+      "prediction": "\\[s\\{\n\\begin{matrix}\n8\\\\\n3\n\\end{matrix}\n\\}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 35
+    },
+    {
+      "file": "b14b52f1ac10d174.inkml",
+      "reference": "\\sum\\vec{F}=0",
+      "prediction": "\\[\\sum \\overrightarrow{F}=0\\]",
+      "exact": false,
+      "ed": 12,
+      "ref_len": 13
+    },
+    {
+      "file": "4d51bcd3079cc62b.inkml",
+      "reference": "\\frac{x^{\\prime2}}{25}+\\frac{y^{\\prime2}}{9}=1",
+      "prediction": "\\[\\frac{x^{12}}{25}+ \\frac{y^{12}}{9}=1\\]",
+      "exact": false,
+      "ed": 12,
+      "ref_len": 46
+    },
+    {
+      "file": "c3dd8b9eb16c641f.inkml",
+      "reference": "v\\notin C",
+      "prediction": "\\[v\\notin C\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 8
+    },
+    {
+      "file": "30a267036f6286f4.inkml",
+      "reference": "\\int d^{4}p/(2\\pi)^{4}",
+      "prediction": "\\[\\int d^4p/(2 \\pi)^4\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 21
+    },
+    {
+      "file": "22210a88a4d44e49.inkml",
+      "reference": "x=\\sum f_{i}(x)a_{i}",
+      "prediction": "\\[x= \\sum f_i(x)a_i\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 19
+    },
+    {
+      "file": "536892d362fb1a5d.inkml",
+      "reference": "\\langle1,f\\rangle_{X}=\\langle1,f\\rangle\\forall f",
+      "prediction": "\\[\\langle 1,f \\rangle_{X}= \\langle 1,f \\rangle+f\\]",
+      "exact": false,
+      "ed": 7,
+      "ref_len": 47
+    },
+    {
+      "file": "8f893f364b34070b.inkml",
+      "reference": "\\alpha=1/\\sqrt{\\beta_{c}}",
+      "prediction": "\\[\\alpha=1+ \\sqrt{ \\beta c}\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 25
+    },
+    {
+      "file": "f85aa6b849634408.inkml",
+      "reference": "(\\pm\\frac{(\\varphi+1)}{2},\\pm\\frac{1}{2},0)",
+      "prediction": "\\[( \\pm \\frac{(4+1)}{2}, \\pm \\frac{1}{2},0)\\]",
+      "exact": false,
+      "ed": 7,
+      "ref_len": 43
+    },
+    {
+      "file": "4c4c0da7cf3c4495.inkml",
+      "reference": "u_{1}=[\\begin{matrix}1\\\\ 0\\end{matrix}]",
+      "prediction": "\\[u_{1}=[\n\\begin{matrix}\n1\\\\\n0\n\\end{matrix}\n]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 38
+    },
+    {
+      "file": "f24fe31531af7c41.inkml",
+      "reference": "D:\\phi\\mapsto\\frac{1}{i}\\phi^{\\prime}",
+      "prediction": "\\[D: \\phi \\rightarrow \\frac{1}{i} \\phi^{ \\prime}\\]",
+      "exact": false,
+      "ed": 8,
+      "ref_len": 37
+    },
+    {
+      "file": "3880dbd2f8f3fa0b.inkml",
+      "reference": "\\{1,2,3\\}\\notin\\{1,2,3\\}",
+      "prediction": "\\[\\{1,2,3\\} \\notin \\{1,2,3 \\}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 24
+    },
+    {
+      "file": "c1f0d3819f1caff4.inkml",
+      "reference": "L=10\\cdot0.5=5",
+      "prediction": "\\[L=10 \\cdot 0.5=5\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 14
+    },
+    {
+      "file": "bfa4897e60bda668.inkml",
+      "reference": "\\{\\begin{matrix}q,p\\\\ r\\end{matrix}\\}",
+      "prediction": "\\[\\{\n\\begin{matrix}\nq,p\\\\\nr\n\\end{matrix}\n\\}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 36
+    },
+    {
+      "file": "2b7be0b3c37881a1.inkml",
+      "reference": "\\mathbb{M}",
+      "prediction": "\\[\\mathbb{M}.\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 10
+    },
+    {
+      "file": "0bec7f2cafb46dce.inkml",
+      "reference": "I(t)=I_{0}\\cdot e^{-\\frac{R_{2}}{L}t}",
+      "prediction": "\\[I(t)=I_{0} \\cdot e^{- \\frac{R_{2}}{t}t}\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 36
+    },
+    {
+      "file": "c30f34986586d243.inkml",
+      "reference": "(a+b)^{\\prime}=a^{\\prime}+b^{\\prime}",
+      "prediction": "\\[(a+b)^{ \\prime}=a^{ \\prime}+b^{ \\prime}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 36
+    },
+    {
+      "file": "346fb2dee480a04d.inkml",
+      "reference": "\\underline{x}_{0}",
+      "prediction": "\\[\\underline{x}_{0}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 17
+    },
+    {
+      "file": "920ed6aa29031eaf.inkml",
+      "reference": "O(mn+n^{2}logn)",
+      "prediction": "\\[O(mn+n^2 \\log n)\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 15
+    },
+    {
+      "file": "31efbb8ae280d6a0.inkml",
+      "reference": "E_{p,m}=\\frac{1}{2}LI^{2}",
+      "prediction": "\\[E_{p,m}= \\frac{1}{2}LI^{2}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 25
+    },
+    {
+      "file": "aa21aeb83e9ecaff.inkml",
+      "reference": "F(s)G(s)=H(s)",
+      "prediction": "\\[F(s)G(s)=H(s)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 13
+    },
+    {
+      "file": "6c2f05d94b855d30.inkml",
+      "reference": "-e,\\sqrt{2},3,\\pi",
+      "prediction": "\\[-e, \\sqrt{2},3, \\pi\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 17
+    },
+    {
+      "file": "43e16f27ca6e0c8b.inkml",
+      "reference": "\\pi:Z_{\\underline{w}}\\rightarrow X_{w}",
+      "prediction": "\\[\\pi:Z_{\\underline{w}}\\rightarrow X_{w}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 37
+    },
+    {
+      "file": "12fbcfdf2960d7e0.inkml",
+      "reference": "l",
+      "prediction": "\\[l:\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 1
+    },
+    {
+      "file": "4d2fd7877d4e99fa.inkml",
+      "reference": "a_{n}\\rightarrow\\sqrt{S}",
+      "prediction": "\\[a_{n} \\rightarrow \\sqrt{S}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 24
+    },
+    {
+      "file": "46472d1ce25f80e6.inkml",
+      "reference": "\\frac{dC}{dt}",
+      "prediction": "\\[\\frac{dC}{dt}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 13
+    },
+    {
+      "file": "5ffdf51feaaeb15a.inkml",
+      "reference": "(\\begin{matrix}N\\\\ 2\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\nN\\\\\n2\n\\end{matrix}\n).\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 32
+    },
+    {
+      "file": "76adb1c3f6a209c6.inkml",
+      "reference": "\\tilde{U}",
+      "prediction": "\\[\\tilde{U}.\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 9
+    },
+    {
+      "file": "2791102e2696b171.inkml",
+      "reference": "f_{*}(L_{X})",
+      "prediction": "\\[f_{*}(L_{X})\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 12
+    },
+    {
+      "file": "86421c036238b569.inkml",
+      "reference": "\\overline{H_{1}X}",
+      "prediction": "\\[H_{1}X\\]",
+      "exact": false,
+      "ed": 11,
+      "ref_len": 17
+    },
+    {
+      "file": "8eca6262ffafd2cb.inkml",
+      "reference": "A(\\eta)=A+\\eta B",
+      "prediction": "\\[A( \\eta)=A+ \\eta B\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "file": "42fe8157e63f80b3.inkml",
+      "reference": "a_{n}\\rightarrow\\sqrt{S}",
+      "prediction": "\\[a_{n} \\rightarrow \\sqrt{S}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 24
+    },
+    {
+      "file": "b6f3ff06e69c3f07.inkml",
+      "reference": "B=10log_{10}(b)",
+      "prediction": "\\[B=10 \\log_{10}(b)\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 15
+    },
+    {
+      "file": "f99b6975f781782b.inkml",
+      "reference": "(\\begin{matrix}1&1\\\\ 1&-\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\n1&1\\\\\n1&-\n\\end{matrix}\n).\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 36
+    },
+    {
+      "file": "b3b9aa878b85cfa2.inkml",
+      "reference": "u",
+      "prediction": "\\[u.\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 1
+    },
+    {
+      "file": "77d889661cf87efb.inkml",
+      "reference": "h_{k}=f_{-k}",
+      "prediction": "\\[h_{k}=f_{-k}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 12
+    },
+    {
+      "file": "1cbfce4b40d77ca2.inkml",
+      "reference": "C(\\vec{N})",
+      "prediction": "\\[C( \\overrightarrow{N})\\]",
+      "exact": false,
+      "ed": 12,
+      "ref_len": 10
+    },
+    {
+      "file": "767b173567a5a725.inkml",
+      "reference": "\\gamma_{0}=[\\begin{matrix}0&1\\\\ 1&0\\end{matrix}]",
+      "prediction": "\\[\\gamma_{0}=[\n\\begin{matrix}\n0&1\\\\\n1&0\n\\end{matrix}\n]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 47
+    },
+    {
+      "file": "b477de59aa0d2bd3.inkml",
+      "reference": "(\\frac{N}{2}\\times\\frac{N}{2})",
+      "prediction": "\\[( \\frac{N}{2} \\times \\frac{N}{2})\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 30
+    },
+    {
+      "file": "3998257d8d144262.inkml",
+      "reference": "s\\{\\begin{matrix}3\\\\ 4\\end{matrix}\\}",
+      "prediction": "\\[s\\{\n\\begin{matrix}\n3\\\\\n4\n\\end{matrix}\n\\}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 35
+    },
+    {
+      "file": "33e9440b820872db.inkml",
+      "reference": "=60\\int_{0}^{2\\pi}d\\theta",
+      "prediction": "\\[=60 \\int_{0}^{2 \\pi}d \\theta\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 25
+    },
+    {
+      "file": "8644e408a79f1e81.inkml",
+      "reference": "t=\\frac{d}{v}",
+      "prediction": "\\[\\gamma=\\frac{d}{v}\\]",
+      "exact": false,
+      "ed": 6,
+      "ref_len": 13
+    },
+    {
+      "file": "ef07d80ba6cd7270.inkml",
+      "reference": "C_{v}=\\frac{\\hbar\\alpha\\omega}{16\\pi\\epsilon_{0}}",
+      "prediction": "\\[C_{v}= \\frac{ \\hbar \\alpha \\omega}{16 \\pi \\epsilon_{0}}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 49
+    },
+    {
+      "file": "8ab83d0bc622394c.inkml",
+      "reference": "Z^{0}\\rightarrow\\overline{b}b",
+      "prediction": "\\[z^0 \\rightarrow \\overline{b}b\\]",
+      "exact": false,
+      "ed": 3,
+      "ref_len": 29
+    },
+    {
+      "file": "1659f20cd048de75.inkml",
+      "reference": "E[y]=\\mu=g^{-1}(\\eta)",
+      "prediction": "\\[E[y]= \\mu=g^{-1}(n)\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 21
+    },
+    {
+      "file": "62468a616d1fc4f3.inkml",
+      "reference": "(x_{i1}-\\overline{x}_{i})",
+      "prediction": "\\[(X_{i1}- \\overline{X}_{i})\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 25
+    },
+    {
+      "file": "efc4de561320fb06.inkml",
+      "reference": "Spec(\\oplus_{0}^{\\infty}I^{n}/I^{n+1})",
+      "prediction": "\\[Spec( \\oplus_{j}^{ \\infty}I^{n}/I^{n+1})\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 38
+    },
+    {
+      "file": "68c387a0a73e8e4e.inkml",
+      "reference": "A^{*}:H_{2}\\rightarrow H_{1}",
+      "prediction": "\\[A^{*}:H_{2} \\rightarrow H_{1}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 27
+    },
+    {
+      "file": "a6354301f629c3fa.inkml",
+      "reference": "\\int_{C}x^{2}dx",
+      "prediction": "\\[\\int_{C}x^{2}dx\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "file": "151b3e78d5ce7a90.inkml",
+      "reference": "150\\sqrt{1.4}=177",
+      "prediction": "\\[150 \\sqrt{1.4}=177\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 17
+    },
+    {
+      "file": "a133e3e3af0ad203.inkml",
+      "reference": "y=f(x_{1},x_{2},...)",
+      "prediction": "\\[y=f(x_{1},x_{2},...)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 20
+    },
+    {
+      "file": "7f811c59b4274166.inkml",
+      "reference": "|\\int_{\\Gamma}\\frac{1}{(z^{2}+1)^{2}}dz|",
+      "prediction": "\\[| \\int_{ \\Gamma} \\frac{1}{(z^{2}+1)^{2}}dz|\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 40
+    },
+    {
+      "file": "394999d12da38645.inkml",
+      "reference": "\\tilde{R}",
+      "prediction": "\\[\\tilde{R}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 9
+    },
+    {
+      "file": "f81215d56b877495.inkml",
+      "reference": "\\int y(t)dt",
+      "prediction": "\\[\\int y(t)dt\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 10
+    },
+    {
+      "file": "e63b617f4e5aff6e.inkml",
+      "reference": "D_{p}^{1}",
+      "prediction": "\\[D_{p}^{1}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 9
+    },
+    {
+      "file": "c5facc89c14b7863.inkml",
+      "reference": "\\hat{x}^{o}",
+      "prediction": "\\[\\hat{x}^{o}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 11
+    },
+    {
+      "file": "9d648834a0c5812d.inkml",
+      "reference": "A_{5}/\\{e\\}",
+      "prediction": "\\[A_5/ \\{e \\}\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 11
+    },
+    {
+      "file": "275e085caf38a717.inkml",
+      "reference": "0=1",
+      "prediction": "\\[0=1\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 3
+    },
+    {
+      "file": "de04bedd404515cc.inkml",
+      "reference": "v=\\int\\frac{dv}{dx}dx",
+      "prediction": "\\[v= \\int \\frac{dv}{dx}dx\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 21
+    },
+    {
+      "file": "6709d121cdbd862f.inkml",
+      "reference": "[\\hat{Y},\\hat{I}_{\\pm}]=0",
+      "prediction": "\\[[\\hat{Y},\\hat{I}_{\\pm}]=0\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 25
+    },
+    {
+      "file": "4389049138afab6d.inkml",
+      "reference": "F^{\\prime}(x)=\\int_{0}^{x}f(t)dt",
+      "prediction": "\\[F^{ \\prime} \\left( x \\right)= \\int_{0}^{x}f \\left( t \\right) dt\\]",
+      "exact": false,
+      "ed": 22,
+      "ref_len": 32
+    },
+    {
+      "file": "b40f60c66c0812a9.inkml",
+      "reference": "N=\\prod_{l\\in S}l>4\\sqrt{q}",
+      "prediction": "\\[N= \\prod_{l \\in S}l>4 \\sqrt{q}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 26
+    },
+    {
+      "file": "e80ce3077690d16b.inkml",
+      "reference": "i:\\underline{A}",
+      "prediction": "\\[i:\\underline{A}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "file": "72a078dfeb8e6027.inkml",
+      "reference": "\\sqrt{\\frac{2}{\\pi}}cos(ut)",
+      "prediction": "\\[\\sqrt{ \\frac{2}{ \\pi}} \\cos(ut)\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 27
+    },
+    {
+      "file": "e820f3caf5129a72.inkml",
+      "reference": "\\Omega^{\\prime},\\Omega_{0},\\Omega_{1}",
+      "prediction": "\\[\\Omega^{ \\prime}, \\Omega_{0}, \\Omega_{1}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 37
+    },
+    {
+      "file": "6725a7f1c70acb6a.inkml",
+      "reference": "N/K\\subseteq_{s}M/K",
+      "prediction": "\\[N/k \\subseteq,M/k\\]",
+      "exact": false,
+      "ed": 6,
+      "ref_len": 19
+    },
+    {
+      "file": "b710f37ba7d99c5e.inkml",
+      "reference": "\\prod_{i=1}^{k}p_{i}^{(n_{i}+1)}",
+      "prediction": "\\[\\prod_{i=1}^{k}p_{i}^{(n_{i}+1)}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 32
+    },
+    {
+      "file": "1dcc3620178646d9.inkml",
+      "reference": "[\\begin{matrix}I&C\\end{matrix}]X=b",
+      "prediction": "\\[[\n\\begin{matrix}\nI&C\n\\end{matrix}\n]X=b\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 34
+    },
+    {
+      "file": "c5032a6f37c0b28b.inkml",
+      "reference": "(C_{1},C_{2},\\lambda_{+},\\lambda_{-},\\alpha)",
+      "prediction": "\\[(c_{1},c_{2}, \\lambda_{+}, \\lambda_{-}, \\alpha)\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 44
+    },
+    {
+      "file": "63c060a3b48f5c1d.inkml",
+      "reference": "(\\begin{matrix}n\\\\ m\\end{matrix})=\\frac{n!}{m!(n-m)!}",
+      "prediction": "\\[\\left(\n\\begin{matrix}\nn \\\\\nm\n\\end{matrix}\n\\right)= \\frac{n!}{m! \\left( n-m \\right)!}\\]",
+      "exact": false,
+      "ed": 22,
+      "ref_len": 52
+    },
+    {
+      "file": "bf976f55abd6b0c3.inkml",
+      "reference": "(\\begin{matrix}1&1\\\\ -a&-c\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\n1&1\\\\\n-a&-c\n\\end{matrix}\n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 38
+    },
+    {
+      "file": "f2bf1acb0e556e68.inkml",
+      "reference": "\\prod B_{\\lambda}",
+      "prediction": "\\[\\prod B_{\\lambda}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 16
+    },
+    {
+      "file": "520a1f1f44df2ab8.inkml",
+      "reference": "\\varphi(\\beta/\\alpha)",
+      "prediction": "\\[\\varphi(\\beta/\\alpha)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 21
+    },
+    {
+      "file": "dfaf624e2f57a58c.inkml",
+      "reference": "\\hat{\\mu}_{3}=56/3=18.67",
+      "prediction": "\\[\\widehat{ \\mu}_{3}=56/3=18.67\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 24
+    },
+    {
+      "file": "6a48e1091de42bd6.inkml",
+      "reference": "\\frac{d\\rho}{dr}=-\\frac{\\rho(r)g(r)}{\\Phi(r)}",
+      "prediction": "\\[\\frac{d \\rho}{dr}=- \\frac{p(r)g(r)}{ \\Phi(r)}\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 45
+    },
+    {
+      "file": "8a53c90a5785475b.inkml",
+      "reference": "J_{c}\\propto T_{c}^{\\alpha+1}",
+      "prediction": "\\[J \\lt \\alpha T_{c}^{ \\alpha+1}\\]",
+      "exact": false,
+      "ed": 9,
+      "ref_len": 28
+    },
+    {
+      "file": "e4302e21a87e8b19.inkml",
+      "reference": "(\\begin{matrix}e&f\\\\ 0&g\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\ne&f\\\\\n0&g\n\\end{matrix}\n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 36
+    },
+    {
+      "file": "d2067451f35bd8d9.inkml",
+      "reference": "B(0,1+\\sqrt{2})",
+      "prediction": "\\[B(0,1+ \\sqrt{2})\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 15
+    },
+    {
+      "file": "4f49d13f883c20f7.inkml",
+      "reference": "A=\\frac{1}{2}r^{2}\\theta",
+      "prediction": "\\[A= \\frac{1}{2}r^2 \\theta\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 24
+    },
+    {
+      "file": "42bf487a4e092b59.inkml",
+      "reference": "p_{i}((x_{j})_{j\\in N})=x_{i}",
+      "prediction": "\\[p_{i}((x_{j})j \\in N)=x_{i}\\]",
+      "exact": false,
+      "ed": 3,
+      "ref_len": 28
+    },
+    {
+      "file": "e07d0da27e607b97.inkml",
+      "reference": "E[P^{(k)}]=-k\\alpha",
+      "prediction": "\\[E \\left[ P^{ \\left( k \\right)} \\right]=-k \\alpha\\]",
+      "exact": false,
+      "ed": 22,
+      "ref_len": 19
+    },
+    {
+      "file": "59cd0618c3960c66.inkml",
+      "reference": "\\mathbb{C}",
+      "prediction": "\\[\\sigma\\]",
+      "exact": false,
+      "ed": 9,
+      "ref_len": 10
+    },
+    {
+      "file": "6c8d9ca04a66e1f0.inkml",
+      "reference": "\\{v_{1},v_{2}\\},\\{v_{2},v_{3}\\}",
+      "prediction": "\\[\\{v_{1},v_{2}\\},\\{v_{2},v_{3} \\}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 31
+    },
+    {
+      "file": "3c4a2aa7e049c9f9.inkml",
+      "reference": "A=3\\sqrt{25+10\\sqrt{5}}a^{2}",
+      "prediction": "\\[A= \\sqrt[3]{25+10 \\sqrt{5}}a^2\\]",
+      "exact": false,
+      "ed": 6,
+      "ref_len": 28
+    },
+    {
+      "file": "5d207acdcc3aeddf.inkml",
+      "reference": "\\frac{d\\theta}{ds}=\\frac{s}{R_{c}s_{o}}",
+      "prediction": "\\[\\frac{d \\theta}{ds}= \\frac{s}{R_{c}s_{o}}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 39
+    },
+    {
+      "file": "2ed54c4762cedb22.inkml",
+      "reference": "\\prod_{i\\ne\\beta}X_{i}",
+      "prediction": "\\[\\prod_{i\\ne\\beta}X_{i}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 22
+    },
+    {
+      "file": "c732dc3e82555e7a.inkml",
+      "reference": "h^{*}(-\\underline{n})",
+      "prediction": "\\[h^{*}(-\\underline{n})\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 21
+    },
+    {
+      "file": "f60935ae4d5a3eef.inkml",
+      "reference": "(a,\\infty)=\\{x|x>a\\}",
+      "prediction": "\\[(a, \\infty)= \\{x|x>a \\}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 20
+    },
+    {
+      "file": "1b3d0de90d4b5204.inkml",
+      "reference": "\\sum_{n=1}^{\\infty}n^{-\\frac{s}{2}}\\frac{s^{n}}{(-2)^{n}}",
+      "prediction": "\\[\\sum_{n=1}^{ \\infty}n^{- \\frac{s}{2}} \\frac{s^{n}}{ \\left(-2 \\right)^{n}}\\]",
+      "exact": false,
+      "ed": 11,
+      "ref_len": 57
+    },
+    {
+      "file": "948a0d7890f8a80e.inkml",
+      "reference": "O(\\sqrt{|V|}\\cdot|E|)",
+      "prediction": "\\[O \\left( \\sqrt{|V|} \\cdot|E| \\right)\\]",
+      "exact": false,
+      "ed": 11,
+      "ref_len": 21
+    },
+    {
+      "file": "9f20b993899ebfff.inkml",
+      "reference": "(\\begin{matrix}n-1\\\\ t-1\\end{matrix})=r(\\begin{matrix}k-1\\\\ t-1\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\nn-1\\\\\nt-1\n\\end{matrix}\n)=r(\n\\begin{matrix}\nk-1\\\\\nt-1\n\\end{matrix}\n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 74
+    },
+    {
+      "file": "6a7291de82d654ff.inkml",
+      "reference": "\\frac{\\partial\\theta}{\\partial z}>0",
+      "prediction": "\\[\\frac{ \\partial \\theta}{ \\partial z}>0\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 34
+    },
+    {
+      "file": "1f6ef5b6a327a30e.inkml",
+      "reference": "\\overline{z}^{n}",
+      "prediction": "\\[\\overline{z}^{n}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 16
+    },
+    {
+      "file": "700fe4078a48e255.inkml",
+      "reference": "s_{a}^{*}(t)\\cdot e^{j2\\pi f_{0}t}",
+      "prediction": "\\[S_{a}^{*}(t) \\cdot e^{j2 \\pi f_{0}t}\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 32
+    },
+    {
+      "file": "57bce8531fadba39.inkml",
+      "reference": "4:sum+=tmp",
+      "prediction": "\\[4:sont=fmp\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 10
+    },
+    {
+      "file": "4be25091f323d1ea.inkml",
+      "reference": "\\hat{Y}_{j}",
+      "prediction": "\\[\\hat{Y}_{j}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 11
+    },
+    {
+      "file": "a42f6baad1b75ef6.inkml",
+      "reference": "\\int_{t1}^{t2}Ldt",
+      "prediction": "\\[\\int_{t1}^{t2}Ldt\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 17
+    },
+    {
+      "file": "09faa947598b8d00.inkml",
+      "reference": "f^{\\xi_{m}}",
+      "prediction": "\\[f^{I_{m}}\\]",
+      "exact": false,
+      "ed": 3,
+      "ref_len": 11
+    },
+    {
+      "file": "7d7951acaf37976c.inkml",
+      "reference": "[\\begin{matrix}lnx\\\\ \\frac{1}{x}\\end{matrix}]",
+      "prediction": "\\[[\n\\begin{matrix}\nlnx\\\\\n\\frac{1}{x}\n\\end{matrix}\n]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 44
+    },
+    {
+      "file": "56e1aa0d657b7809.inkml",
+      "reference": "\\int1=1",
+      "prediction": "\\[\\int1=1\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 7
+    },
+    {
+      "file": "b6ccf6700843e83c.inkml",
+      "reference": "\\tau=\\sqrt{t^{2}-x^{2}/c^{2}}",
+      "prediction": "\\[\\tau= \\sqrt{t^{2}-x^{2}/c^{2}}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 29
+    },
+    {
+      "file": "969d75615d905f96.inkml",
+      "reference": "\\int e^{-x^{2}}dx",
+      "prediction": "\\[\\int e^{-x^{2}}dx\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 16
+    },
+    {
+      "file": "598aa877621f4048.inkml",
+      "reference": "EC=(\\begin{matrix}I_{r}\\\\ 0\\end{matrix})",
+      "prediction": "\\[EC=(\n\\begin{matrix}\nI_{r} \\\\\n0\n\\end{matrix}\n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 39
+    },
+    {
+      "file": "256a25c6612a8f41.inkml",
+      "reference": "(n+1)p-1\\notin\\mathbb{Z}",
+      "prediction": "\\[(n+1)p-1 \\notin Z\\]",
+      "exact": false,
+      "ed": 9,
+      "ref_len": 24
+    },
+    {
+      "file": "b85ed759d1b69aa4.inkml",
+      "reference": "(\\begin{matrix}6\\\\ 4\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\n6\\\\\n4\n\\end{matrix}\n):\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 32
+    },
+    {
+      "file": "83d474765d140f99.inkml",
+      "reference": "V=L\\frac{\\partial I}{\\partial t}",
+      "prediction": "\\[V=L\\frac{dI}{dt}\\]",
+      "exact": false,
+      "ed": 16,
+      "ref_len": 30
+    },
+    {
+      "file": "c1a9724a51c29899.inkml",
+      "reference": "lim\\frac{x}{y}=\\frac{limx}{limy}",
+      "prediction": "\\[\\frac{x}{ \\lim y}= \\frac{ \\lim x}{ \\lim y}\\]",
+      "exact": false,
+      "ed": 9,
+      "ref_len": 32
+    },
+    {
+      "file": "48fedd727e3dd686.inkml",
+      "reference": "deg(a)\\le\\lfloor t/2\\rfloor",
+      "prediction": "\\[deg(a) \\leq \\lfloor t/2 \\rfloor\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 26
+    },
+    {
+      "file": "37a51fdeb24c05fd.inkml",
+      "reference": "dx_{u}:=\\prod_{j\\in u}dx_{j}",
+      "prediction": "\\[dx_{u}:= \\prod_{j \\in u}dx_{j}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 27
+    },
+    {
+      "file": "e1cefecfe696871a.inkml",
+      "reference": "|t|<1/2",
+      "prediction": "\\[|t|<1/2\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 7
+    },
+    {
+      "file": "1fa4dd65a509f284.inkml",
+      "reference": "r=\\{x|\\{x\\}\\notin u\\}",
+      "prediction": "\\[r=\\{x|\\{x \\} \\notin u \\}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 20
+    },
+    {
+      "file": "3de6a981f57b79b5.inkml",
+      "reference": "\\{\\begin{matrix}3\\\\ 5\\end{matrix}\\}",
+      "prediction": "\\[\\{\n\\begin{matrix}\n3\\\\\n5\n\\end{matrix}\n\\}.\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 34
+    },
+    {
+      "file": "aaba04a58dd3ae5c.inkml",
+      "reference": "[\\begin{matrix}1&1\\\\ 0&1\\end{matrix}]",
+      "prediction": "\\[[\n\\begin{matrix}\n1&1\\\\\n0&1\n\\end{matrix}\n]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 36
+    },
+    {
+      "file": "7b3e7e9a2a3dfdf4.inkml",
+      "reference": "z<\\eta(x,t)",
+      "prediction": "\\[z< \\eta(x,t)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 11
+    },
+    {
+      "file": "2f2c8b8bc9808ad7.inkml",
+      "reference": "A^{-1}JA=J",
+      "prediction": "\\[A^{-1}SA=J\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 10
+    },
+    {
+      "file": "9901925a19359ef1.inkml",
+      "reference": "B(z)=1+zB(z)^{2}",
+      "prediction": "\\[B(z)=1+zB(z)^2\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 16
+    },
+    {
+      "file": "07d749af49efed8e.inkml",
+      "reference": "(\\begin{matrix}n+2\\\\ 2\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\nn+2\\\\\n2\n\\end{matrix}\n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 34
+    },
+    {
+      "file": "ddb033e2f564796e.inkml",
+      "reference": "2-\\frac{2}{l+1}",
+      "prediction": "\\[2- \\frac{2}{i+1}\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 15
+    },
+    {
+      "file": "c99b9dc41f53a0fb.inkml",
+      "reference": "[\\begin{matrix}0&j^{T}\\\\ j&Q\\end{matrix}]",
+      "prediction": "\\[[\n\\begin{matrix}\n0&j^{T}\\\\\nj&Q\n\\end{matrix}\n]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 40
+    },
+    {
+      "file": "d8b8883f9d312594.inkml",
+      "reference": "\\tilde{g}=e^{2\\varphi}g",
+      "prediction": "\\[\\tilde{g}=e^{2\\varphi}g\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 23
+    },
+    {
+      "file": "a3abb7efadc5bc9b.inkml",
+      "reference": "X=e^{\\mu+\\sigma Z}",
+      "prediction": "\\[X=e^{ \\mu+ \\sigma Z}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 17
+    },
+    {
+      "file": "ecbe780d93afbf0e.inkml",
+      "reference": "\\sum_{i}^{N}\\tau_{i}^{int}=0",
+      "prediction": "\\[\\sum_{i}^{N}T_{i}^{int}=0\\]",
+      "exact": false,
+      "ed": 4,
+      "ref_len": 28
+    },
+    {
+      "file": "b38ac334afa187a2.inkml",
+      "reference": "(\\begin{matrix}n\\\\ 0\\end{matrix})=1",
+      "prediction": "\\[(\n\\begin{matrix}\nn\\\\\n0\n\\end{matrix}\n)=1\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 34
+    },
+    {
+      "file": "c02a1a793c80e917.inkml",
+      "reference": "\\int\\int_{X}\\int_{Y}^{Z}",
+      "prediction": "\\[\\iint_{X}\\int_{Y}^{Z}\\]",
+      "exact": false,
+      "ed": 3,
+      "ref_len": 24
+    },
+    {
+      "file": "ec22b9c52677961b.inkml",
+      "reference": "\\hat{D}",
+      "prediction": "\\[\\hat{D}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 7
+    },
+    {
+      "file": "5776008819558aab.inkml",
+      "reference": "(\\begin{matrix}n-1\\\\ k\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\nn-1\\\\\nk\n\\end{matrix}\n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 34
+    },
+    {
+      "file": "c5a03833840d3c7d.inkml",
+      "reference": "R_{\\mu}=\\frac{2G}{c^{3}}P_{\\mu}",
+      "prediction": "\\[R_{ \\mu}= \\frac{2G}{c^{3}}P_{ \\mu}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 31
+    },
+    {
+      "file": "b07ad71567871702.inkml",
+      "reference": "W=\\int V(P)dP",
+      "prediction": "\\[W= \\int V(P)dP\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 12
+    },
+    {
+      "file": "338d2a39b3197124.inkml",
+      "reference": "\\hat{f}(x)",
+      "prediction": "\\[\\hat{f}(x)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 10
+    },
+    {
+      "file": "b463cfd89091e36a.inkml",
+      "reference": "(-1)^{2(j_{i}-m_{i})}=1",
+      "prediction": "\\[(-1)^{2(j_{i}.m_{i})}=1\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 23
+    },
+    {
+      "file": "99ce1910afcffa6f.inkml",
+      "reference": "\\Pi_{i=1}^{n}(X_{i}+1)",
+      "prediction": "\\[\\prod_{i=1}^n(X_{i}+1)\\]",
+      "exact": false,
+      "ed": 6,
+      "ref_len": 22
+    },
+    {
+      "file": "48c7a2f1e1362d71.inkml",
+      "reference": "\\tilde{O}(n)",
+      "prediction": "\\[\\tilde{O}(n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 12
+    },
+    {
+      "file": "8204f6854b4acb6c.inkml",
+      "reference": "P(A>O_{j})",
+      "prediction": "\\[P(A>O_j)\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 10
+    },
+    {
+      "file": "9a64d0219d8876db.inkml",
+      "reference": "1019(4.163\\%)",
+      "prediction": "\\[1019(4.163 \\%)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 13
+    },
+    {
+      "file": "ac12057f333a7f1d.inkml",
+      "reference": "e^{+}e^{-}\\rightarrow\\gamma\\gamma\\gamma\\gamma",
+      "prediction": "\\[e^{+}e^{-} \\rightarrow \\gamma \\gamma \\gamma \\gamma\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 45
+    },
+    {
+      "file": "8c3c5e9f4963a21e.inkml",
+      "reference": "(\\begin{matrix}0&0\\\\ 0&1\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\n0&0\\\\\n0&1\n\\end{matrix}\n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 36
+    },
+    {
+      "file": "917b5296a12d435d.inkml",
+      "reference": "\\kappa_{s}=\\kappa(T_{s})",
+      "prediction": "\\[\\kappa_{s}=k(T_{s})\\]",
+      "exact": false,
+      "ed": 5,
+      "ref_len": 24
+    },
+    {
+      "file": "76469bff00656234.inkml",
+      "reference": "[0,\\frac{3}{8}]\\cup[\\frac{5}{8},1]",
+      "prediction": "\\[[0, \\frac{3}{8}] \\cup[ \\frac{5}{8},1]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 34
+    },
+    {
+      "file": "1053c17743a69652.inkml",
+      "reference": "f_{d}\\approx2v\\frac{f_{t}}{c}",
+      "prediction": "\\[f_d \\approx 2v \\frac{f_{t}}{c}\\]",
+      "exact": false,
+      "ed": 2,
+      "ref_len": 29
+    },
+    {
+      "file": "6df1be973121a31e.inkml",
+      "reference": "(u,v)\\notin E",
+      "prediction": "\\[(u,v)\\notin E\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 12
+    },
+    {
+      "file": "8c2361cf198a89e4.inkml",
+      "reference": "\\gamma=i\\underline{k}^{*}",
+      "prediction": "\\[\\gamma=i \\leq k\\]",
+      "exact": false,
+      "ed": 13,
+      "ref_len": 25
+    },
+    {
+      "file": "b638cf5238858035.inkml",
+      "reference": "\\frac{d\\rho}{dr}=-\\frac{\\rho(r)g(r)}{\\Phi(r)}",
+      "prediction": "\\[\\frac{d \\rho}{dr}=- \\frac{ \\rho(r)g(r)}{ \\phi(r)}\\]",
+      "exact": false,
+      "ed": 1,
+      "ref_len": 45
+    },
+    {
+      "file": "e04f1c10aaad0173.inkml",
+      "reference": "\\overline{R_{F}}",
+      "prediction": "\\[R_{F}.\\]",
+      "exact": false,
+      "ed": 11,
+      "ref_len": 16
+    },
+    {
+      "file": "7b4e36940a259021.inkml",
+      "reference": "A=[\\begin{matrix}1&1&0&1\\\\ 0&0&1&0\\end{matrix}]",
+      "prediction": "\\[A=[\n\\begin{matrix}\n1&1&0&1\\\\\n0&0&1&0\n\\end{matrix}\n]\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 46
+    },
+    {
+      "file": "944f095ded347461.inkml",
+      "reference": "(\\begin{matrix}\\pm\\sqrt{N}\\\\ 1\\end{matrix})",
+      "prediction": "\\[(\n\\begin{matrix}\n\\pm\\sqrt{N}\\\\\n1\n\\end{matrix}\n)\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 42
+    },
+    {
+      "file": "c42faea41824115a.inkml",
+      "reference": "-\\hat{k}",
+      "prediction": "\\[-\\hat{k}\\]",
+      "exact": true,
+      "ed": 0,
+      "ref_len": 8
+    }
+  ]
+}
